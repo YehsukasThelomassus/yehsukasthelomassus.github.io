@@ -1,2 +1,17 @@
-# yehsukasthelomassus.github.io
-Daniel’s project index. Explore JazzTube, game controls and GPU research.
+# Daniel’s projects
+
+[Open the portfolio](https://yehsukasthelomassus.github.io/) · [JazzTube setup guide](https://yehsukasthelomassus.github.io/jazztube/) · [GitHub profile](https://github.com/YehsukasThelomassus)
+
+Five project pages in plain HTML, CSS and JavaScript. GitHub Pages serves the root of `main`. All essential content works without JavaScript.
+
+## Keeping it current
+
+- Edit `tools/projects.json` for descriptions, links and project order. Only listed projects appear. The JazzTube guide has its own template at `tools/jt.html`.
+- Run `node tools/build.cjs` to refresh the HTML and sitemap. Commit the generated files along with the source. There are no package dependencies.
+- Pass the local path of the [profile checkout](https://github.com/YehsukasThelomassus/YehsukasThelomassus) as an optional argument to also refresh its README gallery. Review both diffs before pushing.
+- New artwork needs a matching CSS class in `style.css`, a social card in `assets/cards` and a matching profile thumbnail. Review filter categories and links when adding projects.
+- Open `index.html` to preview locally or run `python -m http.server 8000` here.
+
+The site remembers theme and layout locally. Selecting **Check latest change** asks GitHub’s public API for one commit. No analytics, credentials, background polling or build service are required.
+
+Geist is distributed under the [SIL Open Font License](assets/Geist-OFL.txt).

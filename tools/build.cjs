@@ -1,0 +1,79 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const src = (file) => fs.readFileSync(path.join(__dirname, file), 'utf8').replace(/\r\n/g,'\n');
+const output = (file, html) => {
+  const full = file.startsWith('portfolio/') ? path.join(__dirname, '..',file.substring(10)) : path.join(profile,'README.md');
+  fs.mkdirSync(path.dirname(full),{recursive:true});
+  fs.writeFileSync(full,html.trimEnd()+'\n','utf8');
+};
+const profile = process.argv[2];
+if(profile && (!fs.existsSync(path.join(profile,'assets','daniel.svg')) || !fs.existsSync(path.join(profile,'README.md')))) throw Error('Expected the profile checkout as the only argument.');
+const owner='YehsukasThelomassus';
+const git='https://github.com/'+owner;
+const origin='https://'+owner.toLowerCase()+'.github.io';
+const projects=JSON.parse(src('projects.json'));
+const icons=JSON.parse(src('icons.json'));
+const icon=k=>`<svg class="icon ${k}" aria-hidden="true" focusable="false" viewBox="0 0 24 24">${icons[k]}</svg>`;
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const fork=p=>p.type==='Forks'?`<span>${icon('fork')} Fork</span>`:p.slug==='rdna2'?'<span class="paused">On hiatus</span>':'';
+const link=p=>git+'/'+p.repo;
+const shared=(s,slug,cover)=>{
+ const meta=`<meta property="og:url" content="${origin}/${slug?slug+'/':''}">\n  <meta property="og:image" content="${origin}/assets/cards/${cover}.jpg">\n  <meta name="referrer" content="no-referrer">`;
+ return s.replace('<meta property="og:type"',meta+'\n  <meta property="og:type"')
+ .replaceAll('href="./"','href="./index.html"').replaceAll('href="../"','href="../index.html"')
+ .replace("if (localStorage.getItem('ink') === 'dark')", "if ((localStorage.getItem('ink') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark')");
+};
+if(new Set(projects.map(p=>p.slug)).size!==projects.length)throw Error('Repeated slug');
+for(const p of projects) if(!/^[a-z0-9-]+$/.test(p.slug)||!/^[\w.-]+$/.test(p.repo)||!/^[a-z]+$/.test(p.key))throw Error('Invalid project in catalog');
+const cards=projects.map(p=>`      <article class="card" data-group="${p.type}">
+        <a class="open" href="./${p.slug}/index.html">
+          <div class="art ${p.key}" aria-hidden="true"></div>
+          <div class="copy">
+            <div class="meta">${esc(p.label)}${fork(p)}</div>
+            <h2>${esc(p.name)}</h2>
+            <p>${esc(p.blurb)}</p>
+          </div>
+          ${icon('right')}
+        </a>
+      </article>`).join('\n');
+output('portfolio/index.html',shared(src('home.html').replace('{count}',projects.length)+cards+'\n    </div>\n'+src('homeFoot.html'),'',projects[0].key));
+for(const [i,p] of projects.entries()){
+ const head=src('head.html').replaceAll('{title}',esc(p.title)).replaceAll('{description}',esc(p.intro)).replace('{slug}',p.slug).replace('{icon}',p.slug==='jazztube'?'jazztube':'star');
+ const repo=link(p), next=projects[(i+1)%projects.length];
+ const more=p.route==='issue'?repo+'/issues/88':p.route?`../${p.route}/index.html`:'../index.html';
+ const section=p.slug==='jazztube'?src('jt.html'):`    <section class="product detail ${p.key}-page">
+      <div class="pitch">
+        <div class="meta">${esc(p.label)}${fork(p)}</div>
+        <h1>${p.headline}<span>.</span></h1>
+        <p>${esc(p.intro)}</p>
+        <div class="actions">
+          <a class="cta" href="${repo+p.href}">${esc(p.cta)} ${icon('arrow')}</a>
+          ${p.slug==='jigsaw'?'':`<a class="source" href="${repo}">${icon('github')} Source code</a>`}
+        </div>
+        <small>${esc(p.note)}</small>
+      </div>
+      <div class="art ${p.key}" aria-hidden="true"></div>
+    </section>
+    <section class="help" id="guide">
+      <div><h2>${esc(p.section)}<span>.</span></h2>
+        <p>${esc(p.guide)}</p>
+        <a class="report" href="${more}">${esc(p.more)} ${icon(p.route==='issue'?'arrow':'right')}</a>
+      </div>
+      <div class="answers">
+${p.faqs.map(([q,a],j)=>`        <details${j===0?' open':''}><summary>${esc(q)}${icon('plus')}</summary><p>${a}</p></details>`).join('\n')}
+      </div>
+    </section>`;
+ const moreWork=`    <div class="after">
+      <div class="updates">
+        <a class="history" href="${repo}/commits/main/">Commit history ${icon('arrow')}</a>
+        <button class="enhanced activity" data-repo="${p.repo}" aria-controls="activity-note">Check latest change</button>
+        <p id="activity-note" role="status"></p>
+      </div>
+      <a class="next" href="../${next.slug}/index.html"><div class="art ${next.key}" aria-hidden="true"></div><div><small>Next project</small><br>${esc(next.name)}</div>${icon('right')}</a>
+    </div>\n`;
+ output('portfolio/'+p.slug+'/index.html',shared(head+section+'\n'+moreWork+src('foot.html'),p.slug,p.key));
+}
+output('portfolio/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['',...projects.map(p=>p.slug+'/')].map(t=>`  <url><loc>${origin}/${t}</loc></url>`).join('\n')+'\n</urlset>');
+output('portfolio/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml`);
+const row=projects.map(p=>`<a href="${origin}/${p.slug}/"><img width="${Math.floor(95/projects.length)}%" src="assets/${p.key}.jpg" alt="${esc(p.name)}" title="${esc(p.name)}"></a>`).join('\n');
+if(profile) output('profile/README.md',src('profile.md').replace('{gallery}',row));

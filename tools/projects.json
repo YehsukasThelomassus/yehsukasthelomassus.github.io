@@ -1,0 +1,153 @@
+[
+  {
+    "key": "vinyl",
+    "name": "JazzTube",
+    "type": "Tools",
+    "label": "Firefox extension",
+    "blurb": "Save YouTube videos with their original audio and upscale them locally.",
+    "repo": "JazzTube",
+    "slug": "jazztube",
+    "title": "JazzTube — YouTube downloads for Firefox",
+    "intro": "Keep a performance you love. Save YouTube videos and Shorts in Firefox with the original audio, or upscale them on your computer."
+  },
+  {
+    "key": "mouse",
+    "name": "Fritchii Mouse Camera",
+    "type": "Tools",
+    "label": "Game controls",
+    "blurb": "Aim with a mouse in Ocarina of Time and adjust camera speed as you play.",
+    "repo": "oot-fritchii-mouse-camera",
+    "slug": "fritchii",
+    "title": "Fritchii Mouse Camera — Aim and adjust on the fly",
+    "headline": "Fritchii<br>Mouse Camera",
+    "intro": "Turn with a flick of the wrist. Hold the right mouse button to aim your bow, then let go to look around again.",
+    "cta": "Setup guide",
+    "href": "#install",
+    "note": "Windows · Ocarina of Time 2.0.0 · Bring your own game",
+    "section": "At the controls",
+    "guide": "Start with a slow, steady camera. Once aiming feels right, try acceleration for wider turns without lifting your mouse.",
+    "more": "Compare the Lichii controls",
+    "route": "lichii",
+    "faqs": [
+      [
+        "How do I change the speed?",
+        "The helper has 14 speeds. Tap <kbd>F13</kbd> for a faster camera or hold <kbd>F14</kbd> to slow it down. Map those keys to two spare mouse buttons for quick adjustments."
+      ],
+      [
+        "How does aiming work?",
+        "Bind the item button to right click. Hold it while you use the bow, hookshot or slingshot to steer your aim with the mouse."
+      ],
+      [
+        "What does acceleration change?",
+        "Tap <kbd>F14</kbd> to switch it on. Slow movements stay precise, and a fast swipe turns farther. Tap again for a one-to-one response."
+      ],
+      [
+        "Where are the other keys?",
+        "Press <kbd>K</kbd> to see the key panel during play. The project guide also includes a suggested layout and instructions for customizing the hints."
+      ]
+    ]
+  },
+  {
+    "key": "chip",
+    "name": "DLSS on RDNA2",
+    "type": "Research",
+    "label": "GPU research",
+    "blurb": "Testing how far a neural rendering workload can travel from NVIDIA to AMD hardware.",
+    "repo": "gfx1030-dlss-nr-research",
+    "slug": "rdna2",
+    "title": "DLSS on RDNA2 — Compatibility research",
+    "headline": "DLSS on<br>RDNA2",
+    "intro": "Could an AMD graphics card run a neural rendering workload built for NVIDIA hardware? This research follows one captured frame, step by step.",
+    "cta": "Research notes",
+    "href": "#what-this-project-is",
+    "note": "Experimental · On hiatus since October 2026",
+    "section": "The evidence",
+    "guide": "The most useful part of this project is the record of what each experiment actually proved. The open questions are documented alongside the results.",
+    "more": "Read the pause notice",
+    "route": "issue",
+    "faqs": [
+      [
+        "What’s been verified?",
+        "The project captured a 1920 × 1080 source frame and tested parts of the translation process. It also checked that a specific test workload could launch on the target GPU."
+      ],
+      [
+        "What remains open?",
+        "There’s no verified neural output from that captured frame on the AMD card yet. A successful launch on its own can’t tell us whether the final picture is correct."
+      ],
+      [
+        "Can I use it in a game?",
+        "This is an unfinished research project. There’s no drop-in driver or playable release. The repository keeps the experiments and their limitations together."
+      ],
+      [
+        "Is work continuing?",
+        "Development and reviews paused in October 2026. There’s no scheduled restart. The notes describe the last experiments and what would need testing next."
+      ]
+    ]
+  },
+  {
+    "key": "keys",
+    "name": "Lichii Keyboard & Mouse",
+    "type": "Forks",
+    "label": "Game controls",
+    "blurb": "Remap keys and match on-screen prompts to your controls in Ocarina of Time.",
+    "repo": "oot-lichii-keyboard-mouse",
+    "slug": "lichii",
+    "title": "Lichii Keyboard & Mouse — Controls and key hints",
+    "headline": "Lichii<br>Keyboard &amp; Mouse",
+    "intro": "Pick the keys you actually use and see them in the game. This fork brings mouse movement and matching prompts to Ocarina of Time.",
+    "cta": "Setup guide",
+    "href": "/blob/main/docs/INSTALLATION.md",
+    "note": "Windows · Lichii · Ocarina of Time 2.0.0",
+    "section": "Find your layout",
+    "guide": "Move with the usual four keys, aim with the mouse and keep the prompts in sync when you remap a button. Start with a working copy of your own game.",
+    "more": "Explore Fritchii Mouse Camera",
+    "route": "fritchii",
+    "faqs": [
+      [
+        "What are the default controls?",
+        "Move with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>. Left click attacks, right click uses an item and middle click resets the camera."
+      ],
+      [
+        "How do I capture the mouse?",
+        "Click the game and press <kbd>Ctrl</kbd> + <kbd>F9</kbd> once. Use the same shortcut again to release the pointer."
+      ],
+      [
+        "Which camera mode should I use?",
+        "Start with the default stick mode. Native mode gives you direct one-to-one movement, but it’s experimental and needs the extra mouse helper."
+      ],
+      [
+        "Who made the original tools?",
+        "This is a fork of the keyboard and mouse project by joaobyss and contributors. You’ll find credits, setup options and the full key map in the repository."
+      ]
+    ]
+  },
+  {
+    "key": "puzzle",
+    "name": "Jigsaw Client",
+    "type": "Forks",
+    "label": "Client design",
+    "blurb": "An early menu design for the Jigsaw client on Minecraft 1.8.9.",
+    "repo": "jigsaw-client",
+    "slug": "jigsaw",
+    "title": "Jigsaw Client — A menu design study",
+    "headline": "Jigsaw<br>Client",
+    "intro": "A look back at a menu idea for Minecraft 1.8.9. This fork captures the early stages of rethinking how Jigsaw’s controls fit together.",
+    "cta": "View the project",
+    "href": "#readme",
+    "note": "Design concept · Minecraft 1.8.9 · Fork",
+    "section": "A closer look",
+    "guide": "The starting point was a familiar problem. When a client has lots of options, how do you find the one you need without losing your place?",
+    "more": "Browse all projects",
+    "route": "",
+    "faqs": [
+      [
+        "What will I find here?",
+        "The repository preserves the original client fork and a short note about the proposed interface. It’s a snapshot of a design idea."
+      ],
+      [
+        "Is the redesign ready to install?",
+        "The public project describes the menu as a concept. There’s no finished redesign or newer-version compatibility promised here."
+      ]
+    ]
+  }
+]

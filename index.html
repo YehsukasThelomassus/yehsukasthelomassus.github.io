@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Daniel — Project index</title>
+  <meta name="description" content="Daniel’s public projects and forks, from a Firefox video downloader to mouse controls and GPU research.">
+  <link rel="canonical" href="https://yehsukasthelomassus.github.io/">
+  <meta property="og:title" content="Daniel — Project index">
+  <meta property="og:description" content="Daniel’s public projects and forks, from a Firefox video downloader to mouse controls and GPU research.">
+  <meta property="og:url" content="https://yehsukasthelomassus.github.io/">
+  <meta property="og:image" content="https://yehsukasthelomassus.github.io/assets/cards/vinyl.jpg">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./assets/star.svg">
+  <link rel="preload" href="./assets/Geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/covers.webp" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <script>try { if ((localStorage.getItem('ink') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark') document.documentElement.dataset.ink = 'dark' } catch {}</script>
+  <script src="./site.js" defer></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="frame mast">
+    <a class="brand" href="./index.html" aria-label="Daniel, project index"><img src="./assets/star.svg" alt="" width="34" height="34"> Daniel</a>
+    <nav aria-label="Main">
+      <a href="./index.html" aria-current="page">Projects</a>
+      <button class="about-link enhanced" aria-haspopup="dialog">About</button>
+      <a class="github" aria-label="GitHub profile" href="https://github.com/YehsukasThelomassus"><svg class="icon github" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.55v-2.17c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.48.12-3.07 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.8 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.59.24 2.78.12 3.07.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.18c0 .31.21.67.8.55A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span><svg class="icon arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button id="theme" class="enhanced" title="Switch to dark mode" aria-label="Switch to dark mode"><svg class="icon moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20.5 14.4A9 9 0 0 1 9.6 3.5a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+    </nav>
+  </header>
+  <main class="frame" id="main">
+    <section class="intro" aria-labelledby="heading">
+      <div>
+        <h1 id="heading">Projects<span>.</span></h1>
+        <p>Tools and experiments in video, game controls, and GPU rendering.</p>
+      </div>
+      <div id="wave" aria-hidden="true"><img src="./assets/wave.svg" alt="" width="580" height="250"></div>
+    </section>
+    <div class="tools enhanced">
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button data-filter="All" aria-pressed="true">All <span>5</span></button>
+        <button data-filter="Tools" aria-pressed="false">Tools</button>
+        <button data-filter="Research" aria-pressed="false">Research</button>
+        <button data-filter="Forks" aria-pressed="false">Forks</button>
+      </div>
+      <div class="views" role="group" aria-label="View">
+        <button aria-pressed="true" aria-label="Grid view" title="Grid view" data-mode="grid"><svg class="icon grid" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="3" y="3" width="7.5" height="7.5" rx="1.25"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.25"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.25"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.25"/></g></svg></button>
+        <button aria-pressed="false" aria-label="List view" title="List view" data-mode="list"><svg class="icon list" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 5.5h2M9 5.5h12M3 12h2M9 12h12M3 18.5h2M9 18.5h12"/></svg></button>
+      </div>
+    </div>
+    <p class="sr" role="status" id="results"></p>
+    <div id="projects">
+      <article class="card" data-group="Tools">
+        <a class="open" href="./jazztube/index.html">
+          <div class="art vinyl" aria-hidden="true"></div>
+          <div class="copy">
+            <div class="meta">Firefox extension</div>
+            <h2>JazzTube</h2>
+            <p>Save YouTube videos with their original audio and upscale them locally.</p>
+          </div>
+          <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+      <article class="card" data-group="Tools">
+        <a class="open" href="./fritchii/index.html">
+          <div class="art mouse" aria-hidden="true"></div>
+          <div class="copy">
+            <div class="meta">Game controls</div>
+            <h2>Fritchii Mouse Camera</h2>
+            <p>Aim with a mouse in Ocarina of Time and adjust camera speed as you play.</p>
+          </div>
+          <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+      <article class="card" data-group="Research">
+        <a class="open" href="./rdna2/index.html">
+          <div class="art chip" aria-hidden="true"></div>
+          <div class="copy">
+            <div class="meta">GPU research<span class="paused">On hiatus</span></div>
+            <h2>DLSS on RDNA2</h2>
+            <p>Testing how far a neural rendering workload can travel from NVIDIA to AMD hardware.</p>
+          </div>
+          <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+      <article class="card" data-group="Forks">
+        <a class="open" href="./lichii/index.html">
+          <div class="art keys" aria-hidden="true"></div>
+          <div class="copy">
+            <div class="meta">Game controls<span><svg class="icon fork" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5V9a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7.5M12 12v4.5"/></svg> Fork</span></div>
+            <h2>Lichii Keyboard &amp; Mouse</h2>
+            <p>Remap keys and match on-screen prompts to your controls in Ocarina of Time.</p>
+          </div>
+          <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+      <article class="card" data-group="Forks">
+        <a class="open" href="./jigsaw/index.html">
+          <div class="art puzzle" aria-hidden="true"></div>
+          <div class="copy">
+            <div class="meta">Client design<span><svg class="icon fork" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5V9a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7.5M12 12v4.5"/></svg> Fork</span></div>
+            <h2>Jigsaw Client</h2>
+            <p>An early menu design for the Jigsaw client on Minecraft 1.8.9.</p>
+          </div>
+          <svg class="icon right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+    </div>
+  </main>
+  <footer class="frame page-end">
+    <a href="https://github.com/YehsukasThelomassus"><svg class="icon github" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.55v-2.17c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.48.12-3.07 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.8 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.59.24 2.78.12 3.07.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.18c0 .31.21.67.8.55A11.6 11.6 0 0 0 12 .7Z"/></svg> @YehsukasThelomassus</a>
+    <a href="#top">Back to top <svg class="icon up" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="about-title">
+    <button class="close" aria-label="Close about panel"><svg class="icon close" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    <div class="art knot" aria-hidden="true"></div>
+    <div class="bio">
+      <h2 id="about-title">Hi, I’m Daniel<span>.</span></h2>
+      <p>I like figuring out how software feels to use. Sometimes that means getting a camera to follow a mouse just right. Sometimes it means saving a favorite performance in a few clicks.</p>
+      <p>This is where I keep my tools, experiments and forks. If you have an idea or spot a bug, I’d love to hear about it on GitHub.</p>
+      <a class="cta" href="https://github.com/YehsukasThelomassus"><svg class="icon github" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.55v-2.17c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.48.12-3.07 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.8 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.59.24 2.78.12 3.07.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.18c0 .31.21.67.8.55A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub profile <svg class="icon arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </dialog>
+</body>
+</html>
