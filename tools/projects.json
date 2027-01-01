@@ -4,11 +4,330 @@
     "name": "JazzTube",
     "type": "Tools",
     "label": "Firefox extension",
-    "blurb": "Save YouTube videos with their original audio and upscale them locally.",
+    "blurb": "Save videos in Firefox, check copies of a rare performance and upscale locally.",
     "repo": "JazzTube",
     "slug": "jazztube",
-    "title": "JazzTube — YouTube downloads for Firefox",
-    "intro": "Keep a performance you love. Save YouTube videos and Shorts in Firefox with the original audio, or upscale them on your computer."
+    "title": "JazzTube — Firefox downloads and local video preservation",
+    "intro": "Keep a performance you love. Save YouTube videos and Shorts with their original audio. Catalogue rare finds, check your copies and upscale on your computer."
+  },
+  {
+    "name": "Null Search",
+    "key": "nullsearch",
+    "slug": "null-search",
+    "repo": "null-search",
+    "type": "Research",
+    "label": "Research studio · Preview",
+    "blurb": "Trace an idea to its sources. Map the evidence and ask an optional AI to challenge it.",
+    "title": "Null Search — A local research studio",
+    "headline": "Null Search",
+    "intro": "One question, a desk full of papers. Pin ideas to passages, see what challenges them and take your notebook across devices.",
+    "cta": "Open the setup guide",
+    "href": "#open-your-first-notebook",
+    "note": "Python 3.11+ · Paper Fetch included · No account required",
+    "section": "Read across a field",
+    "guide": "I built this to help people develop a thesis when the literature has grown too large for any one person to hold in mind. You decide what counts as evidence and write the argument yourself.",
+    "route": "paper-fetch",
+    "more": "Explore Paper Fetch",
+    "faqs": [
+      [
+        "How does a notebook work?",
+        "Start with a question or try the fictional example. Add a paper, interview or dataset. Quotations and paraphrases need a source and location. The map follows links between observations, claims and objections. Review missing evidence before writing."
+      ],
+      [
+        "Can I use a local model?",
+        "Yes. Choose Ollama or a local OpenAI-compatible endpoint. You can also use an OpenAI, Gemini or Anthropic API key, or copy a request to an approved chat service. A subscription may have separate API costs. The notebook works without AI."
+      ],
+      [
+        "What does the AI see?",
+        "Review the exact question and selected cards before every send. You can ask for search terms, objections or map links. Inspect each proposal before accepting it. Check citations and originality yourself."
+      ],
+      [
+        "How do I work across systems?",
+        "Save the portable JSON notebook before closing. Reopen it on another computer. Keep it private and avoid conflicting edits. References export to BibTeX, RIS and CSL JSON."
+      ],
+      [
+        "What could use a second pair of eyes?",
+        "Try the sample with a different discipline’s method. A fictional example of a missing evidence relationship, ambiguous record or awkward workflow makes a useful <a href=\"https://github.com/YehsukasThelomassus/null-search/issues\">issue</a>."
+      ]
+    ]
+  },
+  {
+    "name": "Ember",
+    "key": "ember",
+    "slug": "ember",
+    "repo": "Ember-Emu",
+    "branch": "ember",
+    "type": "Forks",
+    "label": "Emulation · Windows",
+    "blurb": "A Radeon-focused emulator and a guide to two related keyboard and mouse projects.",
+    "title": "Ember — Windows emulation and controls",
+    "headline": "Ember",
+    "intro": "A Windows build for Radeon PCs, with a choice of control projects for people playing on Fritchii or Lichii.",
+    "local": "https://yehsukasthelomassus.github.io/Ember-Emu/",
+    "cta": "Visit Ember",
+    "href": "",
+    "note": "Based on Fritchii 6.5 · Check releases for tested builds",
+    "section": "Choose your setup",
+    "guide": "Start with one input method. Save a clean settings profile and test the same movement after each change. The two helpers have distinct upstream histories and compatibility requirements.",
+    "route": "fritchii",
+    "more": "Explore Mouse Camera",
+    "faqs": [
+      [
+        "I use Ember on Windows",
+        "Start with the emulator’s input settings. The current work covers adaptive tuning, build verification and repeatable performance measurements on Radeon. See the <a href=\"https://github.com/YehsukasThelomassus/Ember-Emu/blob/ember/docs/ember/PATCHES.md\">patch ledger</a> for upstream credits and the limits of each result."
+      ],
+      [
+        "I want finer mouse aim",
+        "Use <a href=\"../fritchii/\">Fritchii Mouse Camera</a> on a supported build. Hold the right button to aim and adjust acceleration or sensitivity as you play."
+      ],
+      [
+        "I want matching keyboard prompts",
+        "Use <a href=\"../lichii/\">Lichii Keyboard &amp; Mouse</a>. Begin with stick mode. Native movement is experimental. Avoid running two mouse providers at the same time."
+      ],
+      [
+        "What is shared?",
+        "Ember brings the projects together here. The helpers remain independent downloads with their own credits and licences. Their presence here does not guarantee compatibility with every Ember build."
+      ],
+      [
+        "What should I report?",
+        "Share the revision, input mode, general hardware family and a short repeatable test. Keep paths, personal settings, game files, firmware and keys out of reports."
+      ]
+    ]
+  },
+  {
+    "key": "reel",
+    "name": "JazzTube Archive",
+    "type": "Research",
+    "label": "Digital preservation",
+    "blurb": "Catalogue a rare performance, verify copies and help identify recordings at risk.",
+    "repo": "JazzTube",
+    "slug": "archive",
+    "title": "JazzTube Archive — Help a rare performance survive",
+    "headline": "JazzTube<br>Archive",
+    "intro": "Sometimes a single upload is all we know about a performance. Record the lead, check what survives and help find a second independent copy.",
+    "cta": "Explore the catalogue",
+    "local": "#catalogue",
+    "href": "",
+    "note": "Local tools in JazzTube 1.2 · Public leads reviewed on GitHub",
+    "section": "Start with the record",
+    "guide": "Open Archive in JazzTube 1.2. Save the title and ID, add verified copies and mark a recent rediscovery. Review priority is a prompt to investigate. It says nothing about permission to share.",
+    "route": "jazztube",
+    "more": "Get JazzTube for Firefox",
+    "faqs": [
+      [
+        "How do I check my copy?",
+        "Play a local file and register its fingerprint after checking its origin. Compare another file against it. Matching bytes confirm a copy, while provenance and edition still need a human check. Export your catalogue separately from your media."
+      ],
+      [
+        "How do I know if copies are disappearing?",
+        "Enter a complete peer count or ask the optional Companion to read a local qBittorrent observation. Leave authentication on. Opt in to warnings when you next view a watched entry with one or zero complete peers. Observations expire after 24 hours. Unknown stays unknown."
+      ],
+      [
+        "How can I help preserve a recording?",
+        "For a verified file with explicit distribution rights, export a trackerless torrent descriptor. Recheck the file while paused in a trusted client. You decide whether to seed. A peer can see your network address. No file is shared automatically."
+      ],
+      [
+        "Where can I watch?",
+        "Play your own copy locally. Public playback here requires separate rights and an approved source. The wider plan is distributed preservation with archive partners and durable custody. No shared streaming service or automatic peer monitor is operating today."
+      ],
+      [
+        "Who could help? ",
+        "I’d like to explore cataloguing with <a href=\"https://www.jazzinstitut.de/en/records/?lang=en\">Jazzinstitut Darmstadt</a> and long-term audiovisual preservation with <a href=\"https://www.epfl.ch/research/domains/centre-innovation-patrimoines-culturels/cultural-heritage-innovation-center/montreux-jazz-digital-project/\">EPFL’s Montreux Jazz Digital Project</a>. These are prospective conversations. <a href=\"https://github.com/YehsukasThelomassus/JazzTube/blob/main/ARCHIVE.md\">Read the pilot proposal</a>."
+      ]
+    ]
+  },
+  {
+    "name": "Paper Fetch",
+    "key": "clip",
+    "slug": "paper-fetch",
+    "repo": "paper-fetch",
+    "type": "Research",
+    "label": "Open research · Python",
+    "blurb": "Sort publication IDs, check editions and retrieve eligible open articles with a receipt.",
+    "title": "Paper Fetch — Publication identity and open access",
+    "headline": "Paper Fetch",
+    "intro": "A similar title can lead to the wrong edition. Check what you’ve found, see what’s missing and keep a record of how you obtained it.",
+    "cta": "Try an offline plan",
+    "href": "#readme",
+    "note": "Python 3.11+ · No third-party runtime packages",
+    "section": "Check before fetching",
+    "guide": "Paper Fetch runs independently and ships inside Null Search. Improvements to identification, matching and access checks start here. The studio tests a pinned copy of the same code.",
+    "route": "null-search",
+    "more": "See it in Null Search",
+    "faqs": [
+      [
+        "What can I do offline?",
+        "Plan a reading list from DOI, ISBN and arXiv identifiers. Keep ambiguous items for review, compare candidate editions and export provisional citations. Metadata alone cannot prove that a passage is correct."
+      ],
+      [
+        "When does it go online?",
+        "Only on request. Look up one DOI through Crossref or review one eligible Europe PMC article. The command-line tool asks for confirmation before retrieving open XML and checks the article identity and licence. It saves a receipt with a checksum."
+      ],
+      [
+        "What stays out of scope?",
+        "No automated logins, paywall workarounds or bulk journal harvesting. Check your library and publisher terms. If a record is unclear, stop and confirm it with the source."
+      ],
+      [
+        "How can I help?",
+        "Contribute a synthetic example of a version mismatch or a confusing licence. Include the expected result and add a test upstream. Keep real papers and credentials out of bug reports."
+      ]
+    ]
+  },
+  {
+    "name": "iCloud Governor",
+    "key": "cloud",
+    "slug": "icloud-governor",
+    "repo": "icloud-governor",
+    "type": "Tools",
+    "label": "Windows · Public preview",
+    "blurb": "Let sync yield to busy work and verify a separate ZIP backup when the PC is quiet.",
+    "title": "iCloud Governor — Sync and backup for Windows",
+    "headline": "iCloud Governor",
+    "intro": "Pause iCloud Drive during a demanding session. Let it catch up when the PC is quiet, then check a separate backup at your own pace.",
+    "cta": "Read the first steps",
+    "href": "#first-look",
+    "note": "Windows PowerShell 5.1 · 7-Zip for backups · MIT",
+    "section": "Two independent tools",
+    "guide": "Check a decision without installing a background task. Test the backup on a disposable folder first. Scheduling is optional and disabled by default.",
+    "route": "ember",
+    "more": "Explore Ember",
+    "faqs": [
+      [
+        "How does sync pause?",
+        "The governor temporarily suspends selected processes during heavy workloads or a timed hold. Light use lowers priority. Idle time lets sync catch up. Pausing can delay changes on your other devices."
+      ],
+      [
+        "What happens during a backup?",
+        "The backup stages files, retries transfers and verifies a ZIP. An unchanged run may reuse its manifest. A large drop in the source file count stops reconciliation. Missing or locked items need attention even when the remaining files pass verification."
+      ],
+      [
+        "How do I test a restore?",
+        "Start with a small synthetic folder, read the report and extract to a fresh directory. Compare every file. Keep an independent backup. Dry run checks only the chosen paths."
+      ],
+      [
+        "What should stay private?",
+        "The tool reads process information locally. Archives, file lists and reports can reveal sensitive information and are unencrypted. Keep these out of issues. Share a fictional failure case and exit code instead."
+      ]
+    ]
+  },
+  {
+    "key": "mouse",
+    "name": "Fritchii Mouse Camera",
+    "type": "Tools",
+    "label": "Game controls",
+    "blurb": "Aim with a mouse in Ocarina of Time and adjust camera speed as you play.",
+    "repo": "oot-fritchii-mouse-camera",
+    "slug": "fritchii",
+    "title": "Fritchii Mouse Camera — Aim and adjust on the fly",
+    "headline": "Fritchii<br>Mouse Camera",
+    "intro": "Turn with a flick of the wrist. Hold the right mouse button to aim your bow, then let go to look around again.",
+    "cta": "Setup guide",
+    "href": "#install",
+    "note": "Windows · Ocarina of Time 2.0.0 · MIT · Bring your own game",
+    "section": "At the controls",
+    "guide": "Start with a slow, steady camera. Once aiming feels right, try acceleration for wider turns without lifting your mouse.",
+    "more": "Compare Ember controls",
+    "route": "ember",
+    "faqs": [
+      [
+        "How do I change the speed?",
+        "The helper has 14 speeds. Tap <kbd>F13</kbd> for a faster camera or hold <kbd>F14</kbd> to slow it down. Map those keys to two spare mouse buttons for quick adjustments."
+      ],
+      [
+        "How does aiming work?",
+        "Bind the item button to right click. Hold it while you use the bow, hookshot or slingshot to steer your aim with the mouse."
+      ],
+      [
+        "What does acceleration change?",
+        "Tap <kbd>F14</kbd> to switch it on. Slow movements stay precise, and a fast swipe turns farther. Tap again for a one-to-one response."
+      ],
+      [
+        "Where are the other keys?",
+        "Press <kbd>K</kbd> to see the key panel during play. The project guide also includes a suggested layout and instructions for customizing the hints."
+      ],
+      [
+        "How does this fit into Ember?",
+        "This project keeps its own installation steps and upstream credits. Use the <a href=\"../ember/\">Ember guide</a> to choose one input method and check the target build before changing a profile."
+      ]
+    ]
+  },
+  {
+    "key": "keys",
+    "name": "Lichii Keyboard & Mouse",
+    "type": "Forks",
+    "label": "Game controls",
+    "blurb": "Remap keys and match on-screen prompts to your controls in Ocarina of Time.",
+    "repo": "oot-lichii-keyboard-mouse",
+    "slug": "lichii",
+    "title": "Lichii Keyboard & Mouse — Controls and key hints",
+    "headline": "Lichii<br>Keyboard &amp; Mouse",
+    "intro": "Pick the keys you actually use and see them in the game. This fork brings mouse movement and matching prompts to Ocarina of Time.",
+    "cta": "Setup guide",
+    "href": "/blob/main/docs/INSTALLATION.md",
+    "note": "Lichii · Ocarina of Time 2.0.0 · See upstream notices",
+    "section": "Find your layout",
+    "guide": "Move with the usual four keys, aim with the mouse and keep the prompts in sync when you remap a button. Start with a working copy of your own game.",
+    "more": "Compare Ember controls",
+    "route": "ember",
+    "faqs": [
+      [
+        "What are the default controls?",
+        "Move with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>. Left click attacks, right click uses an item and middle click resets the camera."
+      ],
+      [
+        "How do I capture the mouse?",
+        "Click the game and press <kbd>Ctrl</kbd> + <kbd>F9</kbd> once. Use the same shortcut again to release the pointer."
+      ],
+      [
+        "Which camera mode should I use?",
+        "Start with the default stick mode. Native mode gives you direct one-to-one movement, but it’s experimental and needs the extra mouse helper."
+      ],
+      [
+        "Who made the original tools?",
+        "This is a fork of the keyboard and mouse project by joaobyss and contributors. You’ll find credits, setup options and the full key map in the repository."
+      ],
+      [
+        "How does this fit into Ember?",
+        "This project keeps its own installation steps and upstream credits. Use the <a href=\"../ember/\">Ember guide</a> to choose one input method and check the target build before changing a profile."
+      ]
+    ]
+  },
+  {
+    "key": "eternum",
+    "name": "Eternum",
+    "type": "Research",
+    "label": "Memory & evidence",
+    "blurb": "Trace a claim about a person back to its sources and see where accounts disagree.",
+    "repo": "Eternum",
+    "slug": "eternum",
+    "title": "Eternum — Memory and evidence",
+    "headline": "Eternum",
+    "intro": "What can a collection of memories really tell us about someone? Eternum lets you inspect the evidence behind an answer and challenge the interpretation.",
+    "cta": "Run it locally",
+    "href": "#try-it-locally",
+    "note": "Experimental · Python 3.11+ · Apache-2.0",
+    "section": "Start with fiction",
+    "guide": "Give an invented person two conflicting memories of the same event. Inspect which account supports the answer, then correct one of them and check what changes.",
+    "route": "null-search",
+    "more": "Explore Null Search",
+    "faqs": [
+      [
+        "What’s available?",
+        "The public edition includes the research engine, local interface, evaluations and selected synthetic tests. Private collections, identities, credentials, weights and working notes stay out of the release."
+      ],
+      [
+        "Can I trust an answer?",
+        "Treat it as an interpretation. A convincing reply cannot establish anyone’s intentions, identity or consent. Inspect the records, especially when they disagree."
+      ],
+      [
+        "Does everything stay on my device?",
+        "The interface can run locally. Optional providers may receive data. Start with synthetic material, keep the server on loopback and review storage and provider settings before use."
+      ],
+      [
+        "How can I help?",
+        "Small, fictional test cases for contradictory evidence, missing sources and corrections are particularly useful. Please keep personal records out of issues. Original code is Apache-2.0. Dependencies retain their own terms."
+      ]
+    ]
   },
   {
     "key": "puzzle",
@@ -49,118 +368,37 @@
     ]
   },
   {
-    "key": "nullsearch",
-    "name": "Null Search",
-    "type": "Research",
-    "label": "Philosophy · Private",
-    "blurb": "Map an argument across papers, pin claims to passages and find objections worth reading.",
-    "repo": null,
-    "slug": "null-search",
-    "title": "Null Search — Philosophical Research Tools & Algorithms",
-    "headline": "Null Search",
-    "intro": "A private workbench for philosophical research. Follow a question across papers and operating systems without losing the passage that made you rethink it.",
-    "cta": "How it works",
-    "local": "#guide",
-    "href": "",
-    "note": "Philosophical Research Tools & Algorithms · Private software",
-    "section": "A wider reading desk",
-    "guide": "I built Null Search to “facilitate thesis building for increasingly complex domains of research which make it impossible to get an all-engulfing human overview in finite time”.",
-    "route": "eternum",
-    "more": "Explore Eternum",
-    "faqs": [
-      [
-        "Where does the researcher take over?",
-        "At every interpretive step. Link a claim to a passage, look for a counterexample and decide whether your thesis survives. The workbench helps you keep an overview. You formulate the argument and write the paper yourself."
-      ],
-      [
-        "How does Paper Fetch work?",
-        "It turns DOI and catalogue leads into a review queue. Open sources and institutionally permitted access come first. Stop for uncertain terms, sign-in or journal restrictions. Respect rate limits, access rules and library licences. Access to read a paper need not include permission to automate retrieval."
-      ],
-      [
-        "How does it help prevent plagiarism?",
-        "Keep exact quotations, page numbers, paraphrases and your own claims separate. A missing source or unverified passage is a reason to reopen the paper. These checks support careful citation and cannot certify originality."
-      ],
-      [
-        "What moves between devices?",
-        "The workflow carries research state across Windows and Linux. Sync only material you may store on both devices. Keep credentials, restricted papers and sensitive notes out of shared workspaces."
-      ],
-      [
-        "Can I download it?",
-        "This page describes the method. The software, algorithms, private libraries and research notes remain private. Methodological discussion is welcome."
-      ]
-    ]
-  },
-  {
-    "key": "mouse",
-    "name": "Fritchii Mouse Camera",
+    "key": "pad",
+    "name": "jigREM PvP",
     "type": "Tools",
-    "label": "Game controls",
-    "blurb": "Aim with a mouse in Ocarina of Time and adjust camera speed as you play.",
-    "repo": "oot-fritchii-mouse-camera",
-    "slug": "fritchii",
-    "title": "Fritchii Mouse Camera — Aim and adjust on the fly",
-    "headline": "Fritchii<br>Mouse Camera",
-    "intro": "Turn with a flick of the wrist. Hold the right mouse button to aim your bow, then let go to look around again.",
-    "cta": "Setup guide",
-    "href": "#install",
-    "note": "Windows · Ocarina of Time 2.0.0 · MIT · Bring your own game",
-    "section": "At the controls",
-    "guide": "Start with a slow, steady camera. Once aiming feels right, try acceleration for wider turns without lifting your mouse.",
-    "more": "Compare the Lichii controls",
-    "route": "lichii",
+    "label": "Practice & telemetry",
+    "blurb": "Review frame pacing, inputs and combat drills without the hybrid automation.",
+    "repo": "jigREM",
+    "slug": "jigrem/pvp",
+    "title": "jigREM PvP — Deliberate practice",
+    "headline": "jigREM PvP",
+    "intro": "A good average frame rate can hide the stutter that costs you a fight. The PvP edition puts the slow frames beside your inputs so you can see what changed.",
+    "cta": "Check frame times",
+    "local": "#frames",
+    "href": "",
+    "note": "PvP edition · On hiatus · Shared offline core under GPL-3.0-only",
+    "paused": true,
+    "section": "Practice with a record",
+    "guide": "Repeat a drill in a classic or modern combat model, line up inputs with events and compare the two runs. Keep direct measurements separate from estimates.",
+    "more": "See the hybrid edition",
+    "route": "jigrem",
     "faqs": [
       [
-        "How do I change the speed?",
-        "The helper has 14 speeds. Tap <kbd>F13</kbd> for a faster camera or hold <kbd>F14</kbd> to slow it down. Map those keys to two spare mouse buttons for quick adjustments."
+        "What stays in PvP?",
+        "Frame pacing, session timelines, practice scenarios, replay analysis and coaching evidence. The hybrid automation is left out. This page presents the PvP design and shared offline tools. There is no public multiplayer installer."
       ],
       [
-        "How does aiming work?",
-        "Bind the item button to right click. Hold it while you use the bow, hookshot or slingshot to steer your aim with the mouse."
+        "What is a 95th percentile frame?",
+        "If your p95 is 16 ms, at least 95% of sampled frames took 16 ms or less. Compare similar scenes on the same machine. A frame time alone cannot measure input latency."
       ],
       [
-        "What does acceleration change?",
-        "Tap <kbd>F14</kbd> to switch it on. Slow movements stay precise, and a fast swipe turns farther. Tap again for a one-to-one response."
-      ],
-      [
-        "Where are the other keys?",
-        "Press <kbd>K</kbd> to see the key panel during play. The project guide also includes a suggested layout and instructions for customizing the hints."
-      ]
-    ]
-  },
-  {
-    "key": "eternum",
-    "name": "Eternum",
-    "type": "Research",
-    "label": "Memory & evidence",
-    "blurb": "Trace a claim about a person back to its sources and see where accounts disagree.",
-    "repo": "Eternum",
-    "slug": "eternum",
-    "title": "Eternum — Memory and evidence",
-    "headline": "Eternum",
-    "intro": "What can a collection of memories really tell us about someone? Eternum lets you inspect the evidence behind an answer and challenge the interpretation.",
-    "cta": "Run it locally",
-    "href": "#try-it-locally",
-    "note": "Experimental · Python 3.11+ · Apache-2.0",
-    "section": "Start with fiction",
-    "guide": "Give an invented person two conflicting memories of the same event. Inspect which account supports the answer, then correct one of them and check what changes.",
-    "route": "null-search",
-    "more": "Explore Null Search",
-    "faqs": [
-      [
-        "What’s available?",
-        "The public edition includes the research engine, local interface, evaluations and selected synthetic tests. Private collections, identities, credentials, weights and working notes stay out of the release."
-      ],
-      [
-        "Can I trust an answer?",
-        "Treat it as an interpretation. A convincing reply cannot establish anyone’s intentions, identity or consent. Inspect the records, especially when they disagree."
-      ],
-      [
-        "Does everything stay on my device?",
-        "The interface can run locally. Optional providers may receive data. Start with synthetic material, keep the server on loopback and review storage and provider settings before use."
-      ],
-      [
-        "How can I help?",
-        "Small, fictional test cases for contradictory evidence, missing sources and corrections are particularly useful. Please keep personal records out of issues. Original code is Apache-2.0. Dependencies retain their own terms."
+        "Where do my samples go?",
+        "The calculator runs in this page. Nothing is uploaded or saved. Enter frame durations only. Never paste account details or a raw game log."
       ]
     ]
   },
@@ -209,119 +447,5 @@
       ]
     ],
     "paused": true
-  },
-  {
-    "key": "keys",
-    "name": "Lichii Keyboard & Mouse",
-    "type": "Forks",
-    "label": "Game controls",
-    "blurb": "Remap keys and match on-screen prompts to your controls in Ocarina of Time.",
-    "repo": "oot-lichii-keyboard-mouse",
-    "slug": "lichii",
-    "title": "Lichii Keyboard & Mouse — Controls and key hints",
-    "headline": "Lichii<br>Keyboard &amp; Mouse",
-    "intro": "Pick the keys you actually use and see them in the game. This fork brings mouse movement and matching prompts to Ocarina of Time.",
-    "cta": "Setup guide",
-    "href": "/blob/main/docs/INSTALLATION.md",
-    "note": "Lichii · Ocarina of Time 2.0.0 · See upstream notices",
-    "section": "Find your layout",
-    "guide": "Move with the usual four keys, aim with the mouse and keep the prompts in sync when you remap a button. Start with a working copy of your own game.",
-    "more": "Explore Fritchii Mouse Camera",
-    "route": "fritchii",
-    "faqs": [
-      [
-        "What are the default controls?",
-        "Move with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>. Left click attacks, right click uses an item and middle click resets the camera."
-      ],
-      [
-        "How do I capture the mouse?",
-        "Click the game and press <kbd>Ctrl</kbd> + <kbd>F9</kbd> once. Use the same shortcut again to release the pointer."
-      ],
-      [
-        "Which camera mode should I use?",
-        "Start with the default stick mode. Native mode gives you direct one-to-one movement, but it’s experimental and needs the extra mouse helper."
-      ],
-      [
-        "Who made the original tools?",
-        "This is a fork of the keyboard and mouse project by joaobyss and contributors. You’ll find credits, setup options and the full key map in the repository."
-      ]
-    ]
-  },
-  {
-    "key": "pad",
-    "name": "jigREM PvP",
-    "type": "Tools",
-    "label": "Practice & telemetry",
-    "blurb": "Review frame pacing, inputs and combat drills without the hybrid automation.",
-    "repo": "jigREM",
-    "slug": "jigrem/pvp",
-    "title": "jigREM PvP — Deliberate practice",
-    "headline": "jigREM PvP",
-    "intro": "A good average frame rate can hide the stutter that costs you a fight. The PvP edition puts the slow frames beside your inputs so you can see what changed.",
-    "cta": "Check frame times",
-    "local": "#frames",
-    "href": "",
-    "note": "PvP edition · On hiatus · Shared offline core under GPL-3.0-only",
-    "paused": true,
-    "section": "Practice with a record",
-    "guide": "Repeat a drill in a classic or modern combat model, line up inputs with events and compare the two runs. Keep direct measurements separate from estimates.",
-    "more": "See the hybrid edition",
-    "route": "jigrem",
-    "faqs": [
-      [
-        "What stays in PvP?",
-        "Frame pacing, session timelines, practice scenarios, replay analysis and coaching evidence. The hybrid automation is left out. This page presents the PvP design and shared offline tools. There is no public multiplayer installer."
-      ],
-      [
-        "What is a 95th percentile frame?",
-        "If your p95 is 16 ms, at least 95% of sampled frames took 16 ms or less. Compare similar scenes on the same machine. A frame time alone cannot measure input latency."
-      ],
-      [
-        "Where do my samples go?",
-        "The calculator runs in this page. Nothing is uploaded or saved. Enter frame durations only. Never paste account details or a raw game log."
-      ]
-    ]
-  },
-  {
-    "key": "reel",
-    "name": "JazzTube Archive",
-    "type": "Research",
-    "label": "Preservation · Prototype",
-    "blurb": "Which performance could disappear next? Try a preservation check for a rare recording.",
-    "repo": "JazzTube",
-    "slug": "archive",
-    "title": "JazzTube Archive — A preservation prototype",
-    "headline": "JazzTube<br>Archive",
-    "intro": "A performance can survive on one ageing tape or a single upload. Help identify recordings at risk and find someone who can preserve them with permission.",
-    "cta": "Try the prototype",
-    "local": "#risk",
-    "href": "",
-    "note": "Design study · No live tracking, hosting or seeding",
-    "section": "Beyond one upload",
-    "guide": "The aim is to connect listeners, musicians and archives. A find would start as a catalogue entry. With clearance, independent custodians could keep verified copies and make a stream available.",
-    "route": "jazztube",
-    "more": "Get JazzTube for Firefox",
-    "faqs": [
-      [
-        "What would the extension do?",
-        "If you opt in, JazzTube could match a performance against a catalogue and flag a fragile recording beside the player. A reviewed entry could show the last observed seed count, when it was checked and a separate count of verified archive copies. No browsing history is sent by this prototype."
-      ],
-      [
-        "How could I help preserve a recording?",
-        "For approved material, a Companion action could offer one-click seeding after showing the exact file, rights, disk space, bandwidth and peer address exposure. You could opt into a warning before the last available copies disappear. You would always be able to stop."
-      ],
-      [
-        "Can anyone stream a rare find?",
-        "Only with appropriate rights. Permission to preserve, redistribute and stream needs separate review. A dispute should suspend public access during review. A preservation copy may remain only where lawful. Independent peers cannot be forced to erase their copies."
-      ],
-      [
-        "Who could help? ",
-        "I’d like to explore cataloguing with <a href=\"https://www.jazzinstitut.de/en/records/?lang=en\">Jazzinstitut Darmstadt</a> and long-term audiovisual preservation with <a href=\"https://www.epfl.ch/research/domains/centre-innovation-patrimoines-culturels/cultural-heritage-innovation-center/montreux-jazz-digital-project/\">EPFL’s Montreux Jazz Digital Project</a>. These are prospective conversations. <a href=\"https://github.com/YehsukasThelomassus/JazzTube/blob/main/ARCHIVE.md\">Read the pilot proposal</a>."
-      ],
-      [
-        "How do I share a lead?",
-        "<a href=\"https://github.com/YehsukasThelomassus/JazzTube/issues/new?template=archive-lead.yml\">Draft a public catalogue suggestion</a> with the performers, date, venue and a public catalogue reference. Please leave out media files, private contact details, unapproved sharing links and personal stories about living people. Review your draft before posting."
-      ]
-    ]
   }
 ]

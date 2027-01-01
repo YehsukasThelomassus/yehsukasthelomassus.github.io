@@ -75,10 +75,10 @@ for(const [i,p] of projects.entries()){
 ${p.faqs.map(([q,a],j)=>`        <details${j===0?' open':''}><summary>${esc(q)}${icon('plus')}</summary><p>${a}</p></details>`).join('\n')}
       </div>
     </section>`;
- const extra=p.key==='reel'?src('archive.html'):p.key==='pad'?src('frames.html'):'';
+ const extra=p.key==='reel'?src('archive.html'):p.key==='pad'?src('frames.html'):p.key==='nullsearch'?src('studio.html'):'';
  const moreWork=`    <div class="after">
       <div class="updates">
-        ${repo?`<a class="history" href="${repo}/commits/main/">Commit history ${icon('arrow')}</a>
+        ${repo?`<a class="history" href="${repo}/commits/${p.branch||'main'}/">Commit history ${icon('arrow')}</a>
         <button class="enhanced activity" data-repo="${p.repo}" aria-controls="activity-note">Check latest change</button>
         <p id="activity-note" role="status"></p>`:'<small>Private project · Public overview only</small>'}
       </div>
@@ -90,7 +90,7 @@ ${p.faqs.map(([q,a],j)=>`        <details${j===0?' open':''}><summary>${esc(q)}$
 }
 output('portfolio/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['',...projects.map(p=>p.slug+'/')].map(t=>`  <url><loc>${origin}/${t}</loc></url>`).join('\n')+'\n</urlset>');
 output('portfolio/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml`);
-const row=projects.map(p=>`<a href="${origin}/${p.slug}/"><img width="${Math.floor(95/projects.length)}%" src="assets/${p.key}.jpg" alt="${esc(p.name)}" title="${esc(p.name)}"></a>`).join('\n');
+const row=projects.map((p,i)=>(i&&i%6===0?'<br>\n':'')+`<a href="${origin}/${p.slug}/"><img width="${Math.floor(93/Math.min(6,projects.length))}%" src="assets/${p.key}.jpg" alt="${esc(p.name)}" title="${esc(p.name)}"></a>`).join('\n');
 if(profile){
  const re=/<!-- focus:start -->[\s\S]*?<!-- focus:end -->/;
  const prior=fs.readFileSync(path.join(profile,'README.md'),'utf8').match(re);

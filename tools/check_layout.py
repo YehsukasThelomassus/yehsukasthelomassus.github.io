@@ -58,6 +58,12 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=root)) as 
                     page.locator("#samples").fill("8 9 8 8 10 27")
                     assert "37.04 fps" in page.locator("#times").inner_text()
             print(f"Checked {len(paths)} pages at {width}px")
+            page.goto(origin+"/null-search/studio/")
+            page.locator("#cards article").first.wait_for(timeout=4000)
+            check("Studio")
+            page.locator('[data-tab="map"]').click()
+            assert page.locator("#tree button").count()==3
+            check("Map")
         page.goto(origin+"/jigsaw/")
         page.wait_for_url(origin+"/jigrem/")
         assert not errors, errors

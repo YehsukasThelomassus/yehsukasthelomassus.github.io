@@ -14,3 +14,9 @@ The source of truth is `projects.json`. One primary page per approved public rep
 Review source rights, credit, feature claims, the availability of the software and the artwork first. Add one primary record, give it a stable URL and choose an existing filter category. Set `paused` when development stops. Update CSS, artwork, tests and the profile gallery together. Preserve old incoming links. Use `node tools/build.cjs` then `node tools/test.cjs` and check mobile, dark mode and keyboard navigation. New features need explicit review before changing any privacy promise.
 
 This is a static site. Neither the builder nor the client needs a secret. Do not put credentials, local paths, private research or user data in this repository.
+
+## Public demos
+
+Run `node tools/demo.cjs ../null-search` from the portfolio checkout to refresh the synthetic, offline browser preview. Check its network restrictions and Apache licence files on every update. The installed studio is the canonical implementation.
+
+Archive leads belong in the JazzTube issue form. Never ingest issues automatically. Only add reviewed, public, non-sensitive records in `archive/catalogue.json` with a stable id, title, performer, year (all strings), canonical HTTPS source and state "reviewed". Keep a record out when provenance is uncertain. Only enable streaming with explicit authority, a reviewed public HTTPS media host, public HTTPS rights documentation and an ISO expiry. Set the fields playback, rights, streamApproved and expires only after that review. Remove disputed entries immediately for review. Keep confidential evidence off GitHub. Never include access tokens, private URLs, peer identifiers or media. Test with fictional entries only.

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Null Search · Research studio</title><link rel="stylesheet" href="./style.css"><script defer src="./app.js"></script></head>
+<body><div class="preview"><a href="../">← Null Search</a> &nbsp; / &nbsp; Browser preview · Use fictional data. Install for identifiers, citations and direct AI access.</div><header><strong><span>✳</span> Null Search</strong><small id="status">Local session</small>
+<button id="open">Open</button><input id="load" hidden type="file" accept=".json"><button id="save" class="primary">Save notebook</button></header>
+<main><div id="start"><small>01 &nbsp; / &nbsp; RESEARCH STUDIO</small>
+<h1>What are you<br>trying to <em>find out?</em></h1>
+<p>Trace a question through the evidence. Keep your sources, doubts and ideas together in one local notebook.</p>
+<form id="begin"><input required maxlength="500" id="question" aria-label="Research question" placeholder="Start with a question…"><button class="primary">Start notebook →</button></form>
+<button id="demo">Explore a fictional example ↗</button>
+<aside>Work stays in this tab until you save it. No account needed. AI is optional.</aside></div>
+<div hidden id="desk"><small id="mode"></small><h2 id="title"></h2>
+<nav><button data-tab="notes">Evidence</button><button data-tab="sources">Library</button><button data-tab="map">Mind map</button><button data-tab="assist">AI review</button></nav>
+<section id="sources"><h3>Source library</h3>
+<form id="source"><label>Title<input id="book" maxlength="1500" placeholder="Paper, dataset, interview or other source"></label>
+<input type="hidden" id="ref"><input type="hidden" id="year"><input type="hidden" id="author"><button hidden id="lookup"></button>
+<button class="primary">Add source</button></form>
+<div id="library"></div>
+<details hidden><summary>Export references</summary><select aria-label="Citation format" id="format"><option value="bibtex">BibTeX</option><option value="ris">RIS</option><option value="csl">CSL-JSON</option></select><button id="cite">Export</button><p>Check authors, editions and missing fields before citing.</p></details></section>
+<section id="notes"><div class="split"><div><h3>Evidence board</h3>
+<input id="filter" type="search" aria-label="Find notes" placeholder="Find notes, tags or sources">
+<div id="cards"></div></div>
+<div><form id="note"><h3 id="noteTitle">Add a card</h3><select id="kind" aria-label="Type"><option>Idea</option><option>Question</option><option>Observation</option><option>Paraphrase</option><option>Quotation</option></select>
+<textarea required maxlength="3000" rows="4" id="body" aria-label="Note" placeholder="One thought in your own words…"></textarea>
+<label>Source<select id="via"></select></label><button type="button" id="addBook">+ New source</button>
+<label>Page, timestamp or location<input id="loc" maxlength="180"></label>
+<details id="connections"><summary>Connect or tag this card</summary><select id="rel" aria-label="Relation"><option>explores</option><option>supports</option><option>challenges</option><option>builds on</option></select><select id="target" aria-label="Parent"></select><label>Tags<input id="tags" maxlength="180" placeholder="method, sample"></label></details>
+<button class="primary" id="add">Add card</button> <button type="button" id="cancel" hidden>Cancel edit</button></form></div></div></section>
+<section id="map"><h3>Follow the argument</h3><p>Select a card to edit its links. Indentation shows its parent. Switch views to compare evidence across sources.</p>
+<select aria-label="Map layout" id="layout"><option>Branches</option><option>By source</option><option>By relation</option></select>
+<div id="tree"></div><h3>Review before writing</h3><div id="gaps"></div></section>
+<section id="assist"><h3>Get a second perspective</h3>
+<p>Choose only the cards you can share. Review the exact request, then copy it into a chat. Treat suggestions as unverified.</p>
+<select id="task" aria-label="Review task"><option>Suggest map links</option><option>Find missing evidence</option><option>Challenge assumptions</option><option>Plan search terms</option></select>
+<div id="selection"></div><button id="preview">Prepare request</button>
+<div hidden id="prepared"><label>Editable request<textarea id="prompt" maxlength="30000" rows="7"></textarea></label><button id="copy">Copy request</button>
+<details hidden><summary>Connect a model</summary><select id="provider" aria-label="Provider"><option value="ollama">Ollama · local endpoint</option><option value="local">OpenAI compatible · localhost 1234</option><option value="openai">OpenAI · cloud</option><option value="anthropic">Anthropic · cloud</option><option value="gemini">Gemini · cloud</option></select>
+<label>Model ID<input maxlength="120" id="model" placeholder="Your installed or hosted model"></label><p>Cloud providers can retain data and charge for requests. Check the README for setup.</p><button id="send">Review & send once</button></details>
+<label>Response or pasted reply<textarea rows="6" id="reply" maxlength="30000"></textarea></label>
+<button id="review">Review map suggestions</button><div id="suggestions"></div></div></section>
+<footer>Notebook files include your notes and sources. Save before closing. <button id="new">New notebook</button></footer>
+</div></main><output id="message" hidden role="status"></output></body></html>

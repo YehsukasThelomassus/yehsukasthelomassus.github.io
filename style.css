@@ -319,3 +319,12 @@ body:has(#reuse) .page-end{margin-top:0;border-top:0}
   .page-end .reuse-link{order:3;flex-basis:100%}
   .list .meta{flex-wrap:wrap}
 }
+.clip:before{background:center/cover no-repeat url('./assets/cards/clip.jpg')}
+.cloud:before{background:center/cover no-repeat url('./assets/cards/cloud.jpg')}
+.ember:before{background:center/cover no-repeat url('./assets/cards/ember.jpg')}
+.catalog-tools{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0}
+.catalog-tools a,.catalog-tools button{border:1px solid currentColor;background:none;color:inherit;font:inherit;border-radius:28px;padding:.6em 1em;text-align:left;cursor:pointer}
+.catalog-tools a:hover,.catalog-tools button:hover{text-decoration:underline}
+#holdings li{padding:.8rem 0;list-style:none}#holdings a{text-decoration:underline}
+#holdings video{max-width:100%;margin-top:1rem}
+#catalogue,#studio{scroll-margin:2rem}#catalogue input{max-width:100%}
