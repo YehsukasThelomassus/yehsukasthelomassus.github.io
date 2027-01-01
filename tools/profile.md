@@ -8,7 +8,7 @@
 I’m Daniel. I build tools for the details I keep coming back to. A recording down to its last known copy. The passage behind a claim. A camera that finally feels right.
 
 <!-- focus:start -->
-**Recent work** · [iCloud Governor](https://yehsukasthelomassus.github.io/icloud-governor/) · [Null Search](https://yehsukasthelomassus.github.io/null-search/) · [Paper Fetch](https://yehsukasthelomassus.github.io/paper-fetch/)
+**Recent work** · [Null Search](https://yehsukasthelomassus.github.io/null-search/) · [JazzTube](https://yehsukasthelomassus.github.io/jazztube/) · [iCloud Governor](https://yehsukasthelomassus.github.io/icloud-governor/)
 <!-- focus:end -->
 
 <p align="center">

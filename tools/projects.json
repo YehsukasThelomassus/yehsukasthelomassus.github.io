@@ -21,7 +21,7 @@
     "title": "Null Search — A local research studio",
     "headline": "Null Search",
     "intro": "One question, a desk full of papers. Pin ideas to passages, see what challenges them and take your notebook across devices.",
-    "cta": "Open the setup guide",
+    "cta": "Try the notebook",
     "href": "#open-your-first-notebook",
     "note": "Python 3.11+ · Paper Fetch included · No account required",
     "section": "Read across a field",
@@ -31,7 +31,7 @@
     "faqs": [
       [
         "How does a notebook work?",
-        "Start with a question or try the fictional example. Add a paper, interview or dataset. Quotations and paraphrases need a source and location. The map follows links between observations, claims and objections. Review missing evidence before writing."
+        "Start with a question or try the fictional example. Add a paper, interview or dataset. Quotations and paraphrases need a source and location. The map follows links between observations, claims and objections. Review missing evidence before writing. Screen sources and record exclusions. <a href=\"https://github.com/YehsukasThelomassus/null-search#open-your-first-notebook\">Install locally</a> to use the full studio."
       ],
       [
         "Can I use a local model?",
@@ -49,7 +49,8 @@
         "What could use a second pair of eyes?",
         "Try the sample with a different discipline’s method. A fictional example of a missing evidence relationship, ambiguous record or awkward workflow makes a useful <a href=\"https://github.com/YehsukasThelomassus/null-search/issues\">issue</a>."
       ]
-    ]
+    ],
+    "local": "#studio"
   },
   {
     "name": "Ember",
@@ -59,7 +60,7 @@
     "branch": "ember",
     "type": "Forks",
     "label": "Emulation · Windows",
-    "blurb": "A Radeon-focused emulator and a guide to two related keyboard and mouse projects.",
+    "blurb": "Radeon tuning, performance reports and integrated mouse controls in development.",
     "title": "Ember — Windows emulation and controls",
     "headline": "Ember",
     "intro": "A Windows build for Radeon PCs, with a choice of control projects for people playing on Fritchii or Lichii.",
@@ -73,8 +74,8 @@
     "more": "Explore Mouse Camera",
     "faqs": [
       [
-        "I use Ember on Windows",
-        "Start with the emulator’s input settings. The current work covers adaptive tuning, build verification and repeatable performance measurements on Radeon. See the <a href=\"https://github.com/YehsukasThelomassus/Ember-Emu/blob/ember/docs/ember/PATCHES.md\">patch ledger</a> for upstream credits and the limits of each result."
+        "Which Ember build has integrated controls?",
+        "The <a href=\"https://github.com/YehsukasThelomassus/Ember-Emu/tree/ember-next\">ember-next branch</a> includes opt-in keyboard and mouse controls for Ocarina of Time 2.0.0. Choose Tools → Mouse and Keyboard. It offers raw input, 14 speeds, motion aiming and a reversible layout. Its adaptive tuning and session reports are also in development. Check releases separately for availability."
       ],
       [
         "I want finer mouse aim",
@@ -91,6 +92,10 @@
       [
         "What should I report?",
         "Share the revision, input mode, general hardware family and a short repeatable test. Keep paths, personal settings, game files, firmware and keys out of reports."
+      ],
+      [
+        "Where are the performance results?",
+        "See the <a href=\"https://github.com/YehsukasThelomassus/Ember-Emu/blob/ember-next/docs/ember/COMPARISON.md\">comparison notes</a> and <a href=\"https://github.com/YehsukasThelomassus/Ember-Emu/blob/ember/docs/ember/PATCHES.md\">patch ledger</a>. A passing build alone cannot establish that a game runs faster."
       ]
     ]
   },

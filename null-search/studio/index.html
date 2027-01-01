@@ -6,7 +6,7 @@
 <main><div id="start"><small>01 &nbsp; / &nbsp; RESEARCH STUDIO</small>
 <h1>What are you<br>trying to <em>find out?</em></h1>
 <p>Trace a question through the evidence. Keep your sources, doubts and ideas together in one local notebook.</p>
-<form id="begin"><input required maxlength="500" id="question" aria-label="Research question" placeholder="Start with a question…"><button class="primary">Start notebook →</button></form>
+<form id="begin"><input required maxlength="500" id="question" autocomplete="off" aria-label="Research question" placeholder="Start with a question…"><button class="primary">Start notebook →</button></form>
 <button id="demo">Explore a fictional example ↗</button>
 <aside>Work stays in this tab until you save it. No account needed. AI is optional.</aside></div>
 <div hidden id="desk"><small id="mode"></small><h2 id="title"></h2>
@@ -15,8 +15,8 @@
 <form id="source"><label>Title<input id="book" maxlength="1500" placeholder="Paper, dataset, interview or other source"></label>
 <input type="hidden" id="ref"><input type="hidden" id="year"><input type="hidden" id="author"><button hidden id="lookup"></button>
 <button class="primary">Add source</button></form>
-<div id="library"></div>
-<details hidden><summary>Export references</summary><select aria-label="Citation format" id="format"><option value="bibtex">BibTeX</option><option value="ris">RIS</option><option value="csl">CSL-JSON</option></select><button id="cite">Export</button><p>Check authors, editions and missing fields before citing.</p></details></section>
+<div id="reviewCounts"></div><input type="search" id="findSource" aria-label="Find a source" placeholder="Search title, author or identifier"><div id="library"></div>
+<details hidden><summary>Export references</summary><label><input id="included" type="checkbox"> Only included sources</label><select aria-label="Citation format" id="format"><option value="bibtex">BibTeX</option><option value="ris">RIS</option><option value="csl">CSL-JSON</option></select><button id="cite">Export</button><p>Check authors, editions and missing fields before citing.</p></details></section>
 <section id="notes"><div class="split"><div><h3>Evidence board</h3>
 <input id="filter" type="search" aria-label="Find notes" placeholder="Find notes, tags or sources">
 <div id="cards"></div></div>
@@ -26,9 +26,9 @@
 <label>Page, timestamp or location<input id="loc" maxlength="180"></label>
 <details id="connections"><summary>Connect or tag this card</summary><select id="rel" aria-label="Relation"><option>explores</option><option>supports</option><option>challenges</option><option>builds on</option></select><select id="target" aria-label="Parent"></select><label>Tags<input id="tags" maxlength="180" placeholder="method, sample"></label></details>
 <button class="primary" id="add">Add card</button> <button type="button" id="cancel" hidden>Cancel edit</button></form></div></div></section>
-<section id="map"><h3>Follow the argument</h3><p>Select a card to edit its links. Indentation shows its parent. Switch views to compare evidence across sources.</p>
-<select aria-label="Map layout" id="layout"><option>Branches</option><option>By source</option><option>By relation</option></select>
-<div id="tree"></div><h3>Review before writing</h3><div id="gaps"></div></section>
+<section id="map"><h3>Follow the argument</h3><p>Select a card to edit its links. Switch views to compare evidence by source or relationship. Use the map to inspect a branch.</p>
+<select aria-label="Map layout" id="layout"><option>Diagram</option><option>Branches</option><option>By source</option><option>By relation</option></select>
+<div id="tree" tabindex="0" role="region" aria-label="Interactive mind map"></div><h3>Review before writing</h3><div id="gaps"></div></section>
 <section id="assist"><h3>Get a second perspective</h3>
 <p>Choose only the cards you can share. Review the exact request, then copy it into a chat. Treat suggestions as unverified.</p>
 <select id="task" aria-label="Review task"><option>Suggest map links</option><option>Find missing evidence</option><option>Challenge assumptions</option><option>Plan search terms</option></select>

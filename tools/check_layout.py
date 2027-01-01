@@ -60,10 +60,21 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=root)) as 
             print(f"Checked {len(paths)} pages at {width}px")
             page.goto(origin+"/null-search/studio/")
             page.locator("#cards article").first.wait_for(timeout=4000)
+            assert not page.locator("#load").is_visible()
             check("Studio")
             page.locator('[data-tab="map"]').click()
             assert page.locator("#tree button").count()==3
             check("Map")
+        fixture=dict(title="Fictional record",year="2000",performer="Sample",state="reviewed",id="sample",source="https://example.org/record",playback="https://example.org/video.mp4",rights="https://example.org/terms",streamApproved=True,expires="2099-01-01T00:00:00Z")
+        entries=[fixture,dict(fixture,state="pending"),dict(fixture,id="expired",expires="2000-01-01T00:00:00Z"),dict(fixture,id="record",source="javascript:alert(1)")]
+        page.route("**/archive/catalogue.json",lambda route:route.fulfill(json={"version":1,"records":entries}))
+        page.goto(origin+"/archive/")
+        page.locator("#search-record").wait_for(timeout=4000)
+        assert page.locator("#holdings li").count()==2
+        assert page.locator("#holdings button").count()==1
+        assert page.locator("#holdings video").count()==0
+        page.locator("#search-record").fill("expired")
+        assert page.locator("#holdings button").count()==0
         page.goto(origin+"/jigsaw/")
         page.wait_for_url(origin+"/jigrem/")
         assert not errors, errors
