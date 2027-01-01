@@ -11,6 +11,86 @@
     "intro": "Keep a performance you love. Save YouTube videos and Shorts in Firefox with the original audio, or upscale them on your computer."
   },
   {
+    "key": "puzzle",
+    "name": "jigREM",
+    "type": "Tools",
+    "label": "Hybrid client",
+    "blurb": "Classic and modern Minecraft PvP in one practice lab, with an offline Java core.",
+    "repo": "jigREM",
+    "slug": "jigrem",
+    "title": "jigREM — Jigsaw Reminiscence",
+    "headline": "jigREM",
+    "intro": "Jigsaw Reminiscence brings classic and modern Minecraft PvP into the same lab. Try a drill, replay the evidence and see which settings actually helped.",
+    "cta": "Explore the core",
+    "href": "#run-the-offline-source",
+    "note": "Substantially complete · Development paused · Offline source",
+    "paused": true,
+    "section": "One lab, two eras",
+    "guide": "The hybrid client combines PvP, subtle assistance (Ghost) and overt automation (Blatant) in controlled practice. Its PvP edition keeps the timing, review and coaching tools.",
+    "more": "Explore jigREM PvP",
+    "route": "jigrem/pvp",
+    "faqs": [
+      [
+        "What’s unusual about the full build?",
+        "Local AI can suggest a configuration to investigate. ConfigBruteforce explores a bounded set of settings with rollback. Compare the same drill before and after a change, then judge it against your own timing and replay. These integrations stay in the full lab."
+      ],
+      [
+        "Can the public code join a server?",
+        "No. The public package omits game and network adapters. Its connection rule denies every destination, including LAN and loopback. The <a href=\"https://github.com/YehsukasThelomassus/jigREM/blob/main/BARRIER.md\">published audit</a> covers this source edition only. Earlier development builds had exceptions."
+      ],
+      [
+        "Where did the name come from?",
+        "The name pays tribute to <a href=\"https://github.com/robinkarlberg/jigsaw-client\">Jigsaw</a>. The implementation and design are independent. An optional menu skin and water-style lettering are off by default in the full client and absent from the source edition."
+      ],
+      [
+        "What can I reuse?",
+        "The shared Java core and tests are available under GPL-3.0-only. The full client, artwork and optional integrations are outside that release. This is an independent project with no affiliation to Mojang or Microsoft."
+      ]
+    ]
+  },
+  {
+    "key": "nullsearch",
+    "name": "Null Search",
+    "type": "Research",
+    "label": "Philosophy · Private",
+    "blurb": "Map an argument across papers, pin claims to passages and find objections worth reading.",
+    "repo": null,
+    "slug": "null-search",
+    "title": "Null Search — Philosophical Research Tools & Algorithms",
+    "headline": "Null Search",
+    "intro": "A private workbench for philosophical research. Follow a question across papers and operating systems without losing the passage that made you rethink it.",
+    "cta": "How it works",
+    "local": "#guide",
+    "href": "",
+    "note": "Philosophical Research Tools & Algorithms · Private software",
+    "section": "A wider reading desk",
+    "guide": "I built Null Search to “facilitate thesis building for increasingly complex domains of research which make it impossible to get an all-engulfing human overview in finite time”.",
+    "route": "eternum",
+    "more": "Explore Eternum",
+    "faqs": [
+      [
+        "Where does the researcher take over?",
+        "At every interpretive step. Link a claim to a passage, look for a counterexample and decide whether your thesis survives. The workbench helps you keep an overview. You formulate the argument and write the paper yourself."
+      ],
+      [
+        "How does Paper Fetch work?",
+        "It turns DOI and catalogue leads into a review queue. Open sources and institutionally permitted access come first. Stop for uncertain terms, sign-in or journal restrictions. Respect rate limits, access rules and library licences. Access to read a paper need not include permission to automate retrieval."
+      ],
+      [
+        "How does it help prevent plagiarism?",
+        "Keep exact quotations, page numbers, paraphrases and your own claims separate. A missing source or unverified passage is a reason to reopen the paper. These checks support careful citation and cannot certify originality."
+      ],
+      [
+        "What moves between devices?",
+        "The workflow carries research state across Windows and Linux. Sync only material you may store on both devices. Keep credentials, restricted papers and sensitive notes out of shared workspaces."
+      ],
+      [
+        "Can I download it?",
+        "This page describes the method. The software, algorithms, private libraries and research notes remain private. Methodological discussion is welcome."
+      ]
+    ]
+  },
+  {
     "key": "mouse",
     "name": "Fritchii Mouse Camera",
     "type": "Tools",
@@ -23,7 +103,7 @@
     "intro": "Turn with a flick of the wrist. Hold the right mouse button to aim your bow, then let go to look around again.",
     "cta": "Setup guide",
     "href": "#install",
-    "note": "Windows · Ocarina of Time 2.0.0 · Bring your own game",
+    "note": "Windows · Ocarina of Time 2.0.0 · MIT · Bring your own game",
     "section": "At the controls",
     "guide": "Start with a slow, steady camera. Once aiming feels right, try acceleration for wider turns without lifting your mouse.",
     "more": "Compare the Lichii controls",
@@ -48,21 +128,58 @@
     ]
   },
   {
+    "key": "eternum",
+    "name": "Eternum",
+    "type": "Research",
+    "label": "Memory & evidence",
+    "blurb": "Trace a claim about a person back to its sources and see where accounts disagree.",
+    "repo": "Eternum",
+    "slug": "eternum",
+    "title": "Eternum — Memory and evidence",
+    "headline": "Eternum",
+    "intro": "What can a collection of memories really tell us about someone? Eternum lets you inspect the evidence behind an answer and challenge the interpretation.",
+    "cta": "Run it locally",
+    "href": "#try-it-locally",
+    "note": "Experimental · Python 3.11+ · Apache-2.0",
+    "section": "Start with fiction",
+    "guide": "Give an invented person two conflicting memories of the same event. Inspect which account supports the answer, then correct one of them and check what changes.",
+    "route": "null-search",
+    "more": "Explore Null Search",
+    "faqs": [
+      [
+        "What’s available?",
+        "The public edition includes the research engine, local interface, evaluations and selected synthetic tests. Private collections, identities, credentials, weights and working notes stay out of the release."
+      ],
+      [
+        "Can I trust an answer?",
+        "Treat it as an interpretation. A convincing reply cannot establish anyone’s intentions, identity or consent. Inspect the records, especially when they disagree."
+      ],
+      [
+        "Does everything stay on my device?",
+        "The interface can run locally. Optional providers may receive data. Start with synthetic material, keep the server on loopback and review storage and provider settings before use."
+      ],
+      [
+        "How can I help?",
+        "Small, fictional test cases for contradictory evidence, missing sources and corrections are particularly useful. Please keep personal records out of issues. Original code is Apache-2.0. Dependencies retain their own terms."
+      ]
+    ]
+  },
+  {
     "key": "chip",
-    "name": "DLSS on RDNA2",
+    "name": "DLSS 5 on RDNA2",
     "type": "Research",
     "label": "GPU research",
-    "blurb": "Testing how far a neural rendering workload can travel from NVIDIA to AMD hardware.",
+    "blurb": "Tracing a frame through DLSS 5 Neural Rendering on AMD’s RX 6000 series.",
     "repo": "gfx1030-dlss-nr-research",
     "slug": "rdna2",
-    "title": "DLSS on RDNA2 — Compatibility research",
-    "headline": "DLSS on<br>RDNA2",
-    "intro": "Could an AMD graphics card run a neural rendering workload built for NVIDIA hardware? This research follows one captured frame, step by step.",
+    "title": "DLSS 5 on RDNA2 — Neural rendering research",
+    "headline": "DLSS 5 on<br>RDNA2",
+    "intro": "How much of a DLSS 5 Neural Rendering workload can we reproduce on an AMD RX 6000 card? I started with one frame and worked backwards.",
     "cta": "Research notes",
     "href": "#what-this-project-is",
-    "note": "Experimental · On hiatus since October 2026",
+    "note": "Apache-2.0 · Research paused since October 2026",
     "section": "The evidence",
-    "guide": "The most useful part of this project is the record of what each experiment actually proved. The open questions are documented alongside the results.",
+    "guide": "I started this work in September 2026 and traded findings with Emion and other developers on Discord. We needed a way to tell which step had worked when the whole pipeline was still a question.",
     "more": "Read the pause notice",
     "route": "issue",
     "faqs": [
@@ -71,18 +188,27 @@
         "The project captured a 1920 × 1080 source frame and tested parts of the translation process. It also checked that a specific test workload could launch on the target GPU."
       ],
       [
+        "What did the collaboration establish?",
+        "<a href=\"https://github.com/YehsukasThelomassus/gfx1030-dlss-nr-research/pull/39\">Tiyatrotist independently reproduced the Windows host checks</a>. We also <a href=\"https://github.com/YehsukasThelomassus/gfx1030-dlss-nr-research/issues/52\">coordinated RX 6800 testing</a>. The <a href=\"https://github.com/YehsukasThelomassus/gfx1030-dlss-nr-research/issues/29\">translation lab comparison</a> helped distinguish the 1,080 visible rows from the 1,152 used in a padded buffer. That gives other port developers a concrete check for a subtle layout error."
+      ],
+      [
+        "Where does this fit in the RX 6000 ports?",
+        "This repository opened on 20 September 2026. A separate <a href=\"https://github.com/philippraschke75-spec/gfx1030-dlss-nr-translation-lab\">translation lab</a> followed on 21 September and <a href=\"https://github.com/philippraschke75-spec/HexNeural\">HexNeural</a> on 8 October. My contribution was early testing and reproducible evidence. The later implementations belong to their authors."
+      ],
+      [
+        "Who else contributed ideas?",
+        "Thanks to <a href=\"https://github.com/YehsukasThelomassus/gfx1030-dlss-nr-research/pull/48\">haoo77700-cmd</a> for investigating rounding in half-precision conversion and <a href=\"https://github.com/YehsukasThelomassus/gfx1030-dlss-nr-research/pull/86\">Mr-Neutr0n</a> for work on parallel execution. Both are proposals, still separate from the published results."
+      ],
+      [
         "What remains open?",
         "There’s no verified neural output from that captured frame on the AMD card yet. A successful launch on its own can’t tell us whether the final picture is correct."
       ],
       [
         "Can I use it in a game?",
         "This is an unfinished research project. There’s no drop-in driver or playable release. The repository keeps the experiments and their limitations together."
-      ],
-      [
-        "Is work continuing?",
-        "Development and reviews paused in October 2026. There’s no scheduled restart. The notes describe the last experiments and what would need testing next."
       ]
-    ]
+    ],
+    "paused": true
   },
   {
     "key": "keys",
@@ -97,7 +223,7 @@
     "intro": "Pick the keys you actually use and see them in the game. This fork brings mouse movement and matching prompts to Ocarina of Time.",
     "cta": "Setup guide",
     "href": "/blob/main/docs/INSTALLATION.md",
-    "note": "Windows · Lichii · Ocarina of Time 2.0.0",
+    "note": "Lichii · Ocarina of Time 2.0.0 · See upstream notices",
     "section": "Find your layout",
     "guide": "Move with the usual four keys, aim with the mouse and keep the prompts in sync when you remap a button. Start with a working copy of your own game.",
     "more": "Explore Fritchii Mouse Camera",
@@ -122,31 +248,79 @@
     ]
   },
   {
-    "key": "puzzle",
-    "name": "Jigsaw Client",
-    "type": "Forks",
-    "label": "Client design",
-    "blurb": "An early menu design for the Jigsaw client on Minecraft 1.8.9.",
-    "repo": "jigsaw-client",
-    "slug": "jigsaw",
-    "title": "Jigsaw Client — A menu design study",
-    "headline": "Jigsaw<br>Client",
-    "intro": "A look back at a menu idea for Minecraft 1.8.9. This fork captures the early stages of rethinking how Jigsaw’s controls fit together.",
-    "cta": "View the project",
-    "href": "#readme",
-    "note": "Design concept · Minecraft 1.8.9 · Fork",
-    "section": "A closer look",
-    "guide": "The starting point was a familiar problem. When a client has lots of options, how do you find the one you need without losing your place?",
-    "more": "Browse all projects",
-    "route": "",
+    "key": "pad",
+    "name": "jigREM PvP",
+    "type": "Tools",
+    "label": "Practice & telemetry",
+    "blurb": "Review frame pacing, inputs and combat drills without the hybrid automation.",
+    "repo": "jigREM",
+    "slug": "jigrem/pvp",
+    "title": "jigREM PvP — Deliberate practice",
+    "headline": "jigREM PvP",
+    "intro": "A good average frame rate can hide the stutter that costs you a fight. The PvP edition puts the slow frames beside your inputs so you can see what changed.",
+    "cta": "Check frame times",
+    "local": "#frames",
+    "href": "",
+    "note": "PvP edition · On hiatus · Shared offline core under GPL-3.0-only",
+    "paused": true,
+    "section": "Practice with a record",
+    "guide": "Repeat a drill in a classic or modern combat model, line up inputs with events and compare the two runs. Keep direct measurements separate from estimates.",
+    "more": "See the hybrid edition",
+    "route": "jigrem",
     "faqs": [
       [
-        "What will I find here?",
-        "The repository preserves the original client fork and a short note about the proposed interface. It’s a snapshot of a design idea."
+        "What stays in PvP?",
+        "Frame pacing, session timelines, practice scenarios, replay analysis and coaching evidence. The hybrid automation is left out. This page presents the PvP design and shared offline tools. There is no public multiplayer installer."
       ],
       [
-        "Is the redesign ready to install?",
-        "The public project describes the menu as a concept. There’s no finished redesign or newer-version compatibility promised here."
+        "What is a 95th percentile frame?",
+        "If your p95 is 16 ms, at least 95% of sampled frames took 16 ms or less. Compare similar scenes on the same machine. A frame time alone cannot measure input latency."
+      ],
+      [
+        "Where do my samples go?",
+        "The calculator runs in this page. Nothing is uploaded or saved. Enter frame durations only. Never paste account details or a raw game log."
+      ]
+    ]
+  },
+  {
+    "key": "reel",
+    "name": "JazzTube Archive",
+    "type": "Research",
+    "label": "Preservation · Prototype",
+    "blurb": "Which performance could disappear next? Try a preservation check for a rare recording.",
+    "repo": "JazzTube",
+    "slug": "archive",
+    "title": "JazzTube Archive — A preservation prototype",
+    "headline": "JazzTube<br>Archive",
+    "intro": "A performance can survive on one ageing tape or a single upload. Help identify recordings at risk and find someone who can preserve them with permission.",
+    "cta": "Try the prototype",
+    "local": "#risk",
+    "href": "",
+    "note": "Design study · No live tracking, hosting or seeding",
+    "section": "Beyond one upload",
+    "guide": "The aim is to connect listeners, musicians and archives. A find would start as a catalogue entry. With clearance, independent custodians could keep verified copies and make a stream available.",
+    "route": "jazztube",
+    "more": "Get JazzTube for Firefox",
+    "faqs": [
+      [
+        "What would the extension do?",
+        "If you opt in, JazzTube could match a performance against a catalogue and flag a fragile recording beside the player. A reviewed entry could show the last observed seed count, when it was checked and a separate count of verified archive copies. No browsing history is sent by this prototype."
+      ],
+      [
+        "How could I help preserve a recording?",
+        "For approved material, a Companion action could offer one-click seeding after showing the exact file, rights, disk space, bandwidth and peer address exposure. You could opt into a warning before the last available copies disappear. You would always be able to stop."
+      ],
+      [
+        "Can anyone stream a rare find?",
+        "Only with appropriate rights. Permission to preserve, redistribute and stream needs separate review. A dispute should suspend public access during review. A preservation copy may remain only where lawful. Independent peers cannot be forced to erase their copies."
+      ],
+      [
+        "Who could help? ",
+        "I’d like to explore cataloguing with <a href=\"https://www.jazzinstitut.de/en/records/?lang=en\">Jazzinstitut Darmstadt</a> and long-term audiovisual preservation with <a href=\"https://www.epfl.ch/research/domains/centre-innovation-patrimoines-culturels/cultural-heritage-innovation-center/montreux-jazz-digital-project/\">EPFL’s Montreux Jazz Digital Project</a>. These are prospective conversations. <a href=\"https://github.com/YehsukasThelomassus/JazzTube/blob/main/ARCHIVE.md\">Read the pilot proposal</a>."
+      ],
+      [
+        "How do I share a lead?",
+        "<a href=\"https://github.com/YehsukasThelomassus/JazzTube/issues/new?template=archive-lead.yml\">Draft a public catalogue suggestion</a> with the performers, date, venue and a public catalogue reference. Please leave out media files, private contact details, unapproved sharing links and personal stories about living people. Review your draft before posting."
       ]
     ]
   }

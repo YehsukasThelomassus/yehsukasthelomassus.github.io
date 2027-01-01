@@ -84,3 +84,77 @@ if (check) check.addEventListener('click', async () => {
     check.disabled = false;
   }
 });
+
+if ($('#reuse')) {
+  const reveal=()=>{ if (location.hash==='#reuse') $('#reuse').open=true; };
+  reveal();
+  window.addEventListener('hashchange',reveal);
+  // Only names from this site's own reviewed catalogue may appear.
+  const cards=[...document.querySelectorAll('.card[data-active="true"]')];
+  fetch('./pulse.json',{credentials:'omit',cache:'no-cache',referrerPolicy:'no-referrer'})
+    .then(r=>r.ok?r.json():null).then(s=>{
+      if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s.asOf)||s.asOf<$('#asof').textContent) return;
+      const fields=['stars','forks','releases'];
+      if(fields.some(k=>!Number.isSafeInteger(s[k])||s[k]<0)||!Array.isArray(s.focus)||s.focus.length>3||new Set(s.focus).size!==s.focus.length)return;
+      const names=s.focus.map(slug=>cards.find(el=>el.dataset.slug===slug)?.querySelector('h2')?.textContent);
+      if(names.some(v=>!v))return;
+      for(const field of fields) $('#'+field).textContent=String(s[field]);
+      $('#asof').textContent=s.asOf;
+      $('#focus').textContent=names.join(' · ')||'No recent public changes';
+    }).catch(()=>{ /* The HTML includes a dated fallback. */ });
+}
+if ($('#copies')) {
+  const evaluate=()=>{
+    const copies=$('#copies').value, peer=$('#seeds').value;
+    const sole=$('#sole').checked, fresh=$('#fresh').checked;
+    let score=copies===''?null:Number(copies)<2?2:copies==='2'||sole?1:0;
+    if(fresh&&score!==null) score=Math.min(2,score+1);
+    $('#priority').textContent=score===null?'Investigate holdings':['Routine review','Check the copies','Urgent review'][score];
+    $('#reason').textContent=(copies===''?'Confirm how many custodians hold a copy.':Number(copies)<2?'Ask a curator about a second independent copy.':copies==='2'?'Find a third independent custodian.':'Check that a copy can be restored.')+
+      (sole?' Only one upload is known.':'')+(fresh?' A rediscovery deserves a prompt check.':'');
+    const clearance=$('#clearance').value;
+    $('#rights').textContent=({
+      keep:'An approved custodian may retain a restricted copy within the agreed terms. No seeding or public stream.',
+      share:'Peer distribution can be considered within the agreed terms. Public streaming still needs clearance.',
+      both:'Peer distribution and streaming are eligible within the agreed scope. Each volunteer must still opt in.'
+    })[clearance]||'Catalogue facts only. Hold copying, seeding and streaming until rights are clear.';
+    const watching=$('#watch').checked;
+    const signal=peer===''?'Unknown availability. Request a fresh observation.':peer==='0'?'No complete peer reported. Check with the custodians.':peer==='1'?'One peer reported. Confirm the drop and check for a backup.':'Multiple peers reported. No low-seed warning.';
+    $('#alert').textContent=watching?signal:'';
+    $('#loss').disabled=!peer||peer==='0';
+  };
+  for (const id of ['copies','seeds','sole','fresh','clearance','watch']) $('#'+id).addEventListener('change',evaluate);
+  $('#loss').addEventListener('click',()=>{
+    const sel=$('#seeds');
+    if(Number(sel.value)>0) sel.value=String(Number(sel.value)-1);
+    $('#watch').checked=true;
+    evaluate();
+  });
+  evaluate();
+}
+if ($('#samples')) {
+  const input=$('#samples'), example=input.defaultValue;
+  function show(){
+    const out=$('#times'), chart=$('#chart');
+    chart.replaceChildren();
+    const tokens=input.value.trim().split(/[\s,]+/), values=tokens.map(Number);
+    if(tokens.length>2048||tokens.some((v,i)=>!/^\d+(?:\.\d+)?$/.test(v)||values[i]<0.001||values[i]>60000)){
+      out.textContent='Use 1–2,048 times from 0.001 to 60,000 ms. Separate with spaces or commas and use a decimal point.';
+      return;
+    }
+    const a=values.slice().sort((x,y)=>x-y), n=a.length;
+    const pct=p=>a[Math.ceil(n*p)-1], worst=a.slice(-Math.ceil(n*0.01));
+    const low=1000*worst.length/worst.reduce((x,y)=>x+y,0);
+    out.textContent='p50 '+pct(.5)+' ms · p95 '+pct(.95)+' ms · p99 '+pct(.99)+' ms · 1% low '+Number(low.toFixed(2))+' fps';
+    const stride=Math.ceil(n/48);
+    for(let i=0;i<n;i+=stride){
+      const bar=document.createElement('i'), h=Math.max(...values.slice(i,i+stride));
+      bar.style.height=(100*h/a[n-1])+'%';
+      if(h>=worst[0])bar.className='slow';
+      chart.append(bar);
+    }
+  }
+  input.addEventListener('input',show);
+  $('#example').addEventListener('click',()=>{input.value=example;show()});
+  show();
+}

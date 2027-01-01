@@ -1,0 +1,16 @@
+    <section class="lab" id="frames">
+      <div>
+        <div class="meta">Local calculator · Render timing</div>
+        <h2>Find the stutter<span>.</span></h2>
+        <p>These are invented frame times in milliseconds. Try changing the 42 to an 8 and watch the slowest frames.</p>
+        <label for="samples">Frame times in ms</label>
+        <textarea id="samples" rows="3" maxlength="16000" autocomplete="off" spellcheck="false">8 9 8 8 10 27 9 8 9 9 8 7 9 9 8 7 10 8 8 9 9 8 8 42</textarea>
+        <button class="report enhanced" id="example">Restore example</button>
+      </div>
+      <div class="readout">
+        <div class="meta">Frame sequence</div>
+        <div id="chart" aria-hidden="true"></div>
+        <output for="samples" id="times" aria-live="polite">Enable JavaScript to calculate locally.</output>
+        <p>Bars show the longest frame in each group. Blue marks the slowest 1% and ties. The 1% low is calculated from their average duration.</p>
+      </div>
+    </section>

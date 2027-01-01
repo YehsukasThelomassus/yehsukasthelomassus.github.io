@@ -1,0 +1,25 @@
+    <section class="lab" id="risk">
+      <div>
+        <div class="meta">Interactive study · Fictional example</div>
+        <h2>At risk<span>?</span></h2>
+        <p>Imagine a concert film has just resurfaced. Count separately held, verified copies. Three links to the same upload still count as one source.</p>
+        <label for="copies">Independent copies</label>
+        <select id="copies"><option value="">Unknown</option><option value="0">None confirmed after checks</option><option value="1" selected>1 copy</option><option value="2">2 copies</option><option value="3">3 or more</option></select>
+        <label for="seeds">Complete peers last observed</label>
+        <select id="seeds"><option value="">Unknown or stale</option><option value="0">0 reported</option><option value="1" selected>1 reported</option><option value="2">2 reported</option><option value="3">3 reported</option></select>
+        <label><input id="sole" type="checkbox" checked> Only one public upload known</label>
+        <label><input id="fresh" type="checkbox" checked> Recently rediscovered</label>
+        <label for="clearance">Reviewed permissions</label>
+        <select id="clearance"><option value="">Unknown or disputed</option><option value="keep">Restricted preservation only</option><option value="share">Preservation and peer distribution</option><option value="both">Also cleared for public streaming</option></select>
+      </div>
+      <div class="readout">
+        <div class="meta">Preservation priority</div>
+        <output id="priority" aria-live="polite">Choose a scenario with JavaScript enabled.</output>
+        <p id="reason"></p>
+        <p id="rights"></p>
+        <label><input type="checkbox" id="watch"> Preview a low-seed alert</label>
+        <p id="alert" role="status"></p>
+        <button class="report enhanced" id="loss">Simulate losing a peer</button>
+        <small>Demo only. No data leaves this page, no alerts are sent and no files are shared.</small>
+      </div>
+    </section>

@@ -1,16 +1,22 @@
 <a href="https://yehsukasthelomassus.github.io/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/daniel-dark.svg">
-    <img width="100%" src="assets/daniel.svg" alt="Daniel — Video tools, game controls and GPU research">
+    <img width="100%" src="assets/daniel.svg" alt="Daniel — video, research tools and game controls">
   </picture>
 </a>
+
+I’m Daniel. I build tools for the things I keep coming back to, from archiving historic performances on YouTube to tracing a philosophical argument back to a single page.
+
+<!-- focus:start -->
+**Recent work** · [Eternum](https://yehsukasthelomassus.github.io/eternum/) · [JazzTube](https://yehsukasthelomassus.github.io/jazztube/) · [Fritchii Mouse Camera](https://yehsukasthelomassus.github.io/fritchii/)
+<!-- focus:end -->
 
 <p align="center">
 {gallery}
 </p>
 
-**[Portfolio](https://yehsukasthelomassus.github.io/)** · [JazzTube for Firefox](https://addons.mozilla.org/firefox/addon/jazztube/) · [Setup guide](https://yehsukasthelomassus.github.io/jazztube/) &nbsp; [![JazzTube release](https://img.shields.io/github/v/release/YehsukasThelomassus/JazzTube?label=JazzTube&labelColor=252632&color=304dfa&style=flat)](https://github.com/YehsukasThelomassus/JazzTube/releases/latest)
+**[Explore the projects](https://yehsukasthelomassus.github.io/)** &nbsp; · &nbsp; [JazzTube for Firefox](https://addons.mozilla.org/firefox/addon/jazztube/) &nbsp; · &nbsp; [Preservation study](https://yehsukasthelomassus.github.io/archive/) &nbsp; · &nbsp; [Null Search](https://yehsukasthelomassus.github.io/null-search/)
 
-I build tools for the little things I do often, like saving a performance with [JazzTube](https://github.com/YehsukasThelomassus/JazzTube) or aiming with a mouse in [Ocarina of Time](https://github.com/YehsukasThelomassus/oot-fritchii-mouse-camera).
+[jigREM](https://yehsukasthelomassus.github.io/jigrem/) and [DLSS 5 on RDNA2](https://yehsukasthelomassus.github.io/rdna2/) are on hiatus. Their notes and results are open to explore.
 
-Here’s my [RDNA2 research](https://github.com/YehsukasThelomassus/gfx1030-dlss-nr-research) (on hiatus), plus two forks, [Lichii Keyboard & Mouse](https://github.com/YehsukasThelomassus/oot-lichii-keyboard-mouse) and [Jigsaw Client](https://github.com/YehsukasThelomassus/jigsaw-client).
+Small, reproducible examples are always welcome. [Credits, reuse & privacy](https://yehsukasthelomassus.github.io/#reuse)

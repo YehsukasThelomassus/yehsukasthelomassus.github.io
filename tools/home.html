@@ -32,10 +32,19 @@
     <section class="intro" aria-labelledby="heading">
       <div>
         <h1 id="heading">Projects<span>.</span></h1>
-        <p>Tools and experiments in video, game controls, and GPU rendering.</p>
+        <p>Tools for keeping performances, tracing ideas and making games feel right.</p>
       </div>
       <div id="wave" aria-hidden="true"><img src="./assets/wave.svg" alt="" width="580" height="250"></div>
     </section>
+    <details class="pulse">
+      <summary><span class="focus-line"><i></i> Recent work <strong id="focus">{focus}</strong></span>
+        <span class="totals"><span><b id="stars">{stars}</b> stars</span><span><b id="forks">{forks}</b> forks</span><span><b id="releases">{releases}</b> releases</span><span class="expand" aria-hidden="true">+</span></span>
+      </summary>
+      <div class="evidence">
+        <p>Across the featured public repositories, counting each once. Releases exclude drafts and previews. Recent work reflects substantive public changes, excluding paused projects. <span id="asof">{asOf}</span></p>
+        <div><a href="https://addons.mozilla.org/firefox/addon/jazztube/">Firefox release ↗</a><a href="https://github.com/YehsukasThelomassus/gfx1030-dlss-nr-research/pull/39">Independent reproduction ↗</a><a href="https://github.com/YehsukasThelomassus/jigREM/blob/main/BARRIER.md">Offline build audit ↗</a></div>
+      </div>
+    </details>
     <div class="tools enhanced">
       <div class="filters" role="group" aria-label="Filter projects">
         <button data-filter="All" aria-pressed="true">All <span>{count}</span></button>

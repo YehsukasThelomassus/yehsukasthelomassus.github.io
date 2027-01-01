@@ -2,7 +2,7 @@
 
 [Open the portfolio](https://yehsukasthelomassus.github.io/) · [JazzTube setup guide](https://yehsukasthelomassus.github.io/jazztube/) · [GitHub profile](https://github.com/YehsukasThelomassus)
 
-Five project pages in plain HTML, CSS and JavaScript. GitHub Pages serves the root of `main`. All essential content works without JavaScript.
+A curated catalogue in plain HTML, CSS and JavaScript. GitHub Pages serves the root of `main`. All essential content works without JavaScript.
 
 ## Keeping it current
 
@@ -12,6 +12,8 @@ Five project pages in plain HTML, CSS and JavaScript. GitHub Pages serves the ro
 - New artwork needs a matching CSS class in `style.css`, a social card in `assets/cards` and a matching profile thumbnail. Review filter categories and links when adding projects.
 - Run `python -m http.server 8000` here to preview the clean directory links. The builder checks local links, headings, artwork and filter categories, and versions CSS and JavaScript when their contents change.
 
-The site remembers theme and layout locally. Selecting **Check latest change** asks GitHub’s public API for one commit. No analytics, credentials, background polling or build service are required.
+The site remembers theme and layout locally. Selecting **Check latest change** asks GitHub’s public API for one commit. The same-origin `pulse.json` supplies counts and public focus. There are no analytics or third-party requests on page load. [Update rules](tools/MAINTENANCE.md) · [Privacy and security](SECURITY.md)
+
+© 2026–2027 YehsukasThelomassus. Please ask before reusing original artwork, text or design outside statutory permissions. Repository-specific licences govern linked projects. No rights to recordings or private software are offered.
 
 Geist is distributed under the [SIL Open Font License](assets/Geist-OFL.txt).

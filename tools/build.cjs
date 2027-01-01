@@ -15,8 +15,8 @@ const projects=JSON.parse(src('projects.json'));
 const icons=JSON.parse(src('icons.json'));
 const icon=k=>`<svg class="icon ${k}" aria-hidden="true" focusable="false" viewBox="0 0 24 24">${icons[k]}</svg>`;
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const fork=p=>p.type==='Forks'?`<span>${icon('fork')} Fork</span>`:p.slug==='rdna2'?'<span class="paused">On hiatus</span>':'';
-const link=p=>git+'/'+p.repo;
+const fork=p=>p.type==='Forks'?`<span>${icon('fork')} Fork</span>`:p.paused?'<span class="paused">On hiatus</span>':'';
+const link=p=>p.repo?git+'/'+p.repo:null;
 const version = file => require('node:crypto').createHash('sha256')
   .update(fs.readFileSync(path.join(__dirname,'..',file))).digest('hex').slice(0,12);
 const shared=(s,slug,cover)=>{
@@ -27,8 +27,8 @@ const shared=(s,slug,cover)=>{
  .replace("if (localStorage.getItem('ink') === 'dark')", "if ((localStorage.getItem('ink') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark')");
 };
 if(new Set(projects.map(p=>p.slug)).size!==projects.length)throw Error('Repeated slug');
-for(const p of projects) if(!/^[a-z0-9-]+$/.test(p.slug)||!/^[\w.-]+$/.test(p.repo)||!/^[a-z]+$/.test(p.key))throw Error('Invalid project in catalog');
-const cards=projects.map(p=>`      <article class="card" data-group="${p.type}">
+for(const p of projects) if(!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(p.slug)||(p.repo!==null&&!/^[\w.-]+$/.test(p.repo))||!/^[a-z]+$/.test(p.key))throw Error('Invalid project in catalog');
+const cards=projects.map(p=>`      <article class="card" data-slug="${p.slug}" data-active="${!!p.repo&&!p.paused&&!p.slug.includes('/')&&p.slug!=='archive'}" data-group="${p.type}">
         <a class="open" href="./${p.slug}/index.html">
           <div class="art ${p.key}" aria-hidden="true"></div>
           <div class="copy">
@@ -39,7 +39,16 @@ const cards=projects.map(p=>`      <article class="card" data-group="${p.type}">
           ${icon('right')}
         </a>
       </article>`).join('\n');
-output('portfolio/index.html',shared(src('home.html').replace('{count}',projects.length)+cards+'\n    </div>\n'+src('homeFoot.html'),'',projects[0].key));
+const snapshot=JSON.parse(src('../pulse.json'));
+const focusNames=snapshot.focus.map(slug=>{
+  const p=projects.find(p=>p.slug===slug);
+  if(!p?.repo||p.paused) throw Error('Review activity for '+slug);
+  return p.name;
+});
+const intro=src('home.html').replace('{count}',projects.length)
+  .replace('{focus}',esc(focusNames.join(' · ')||'No recent public changes'))
+  .replace(/{(stars|forks|releases|asOf)}/g,(_,k)=>esc(String(snapshot[k])));
+output('portfolio/index.html',shared(intro+cards+'\n    </div>\n'+src('homeFoot.html'),'',projects[0].key));
 for(const [i,p] of projects.entries()){
  const head=src('head.html').replaceAll('{title}',esc(p.title)).replaceAll('{description}',esc(p.intro)).replace('{slug}',p.slug).replace('{icon}',p.slug==='jazztube'?'jazztube':'star');
  const repo=link(p), next=projects[(i+1)%projects.length];
@@ -50,8 +59,8 @@ for(const [i,p] of projects.entries()){
         <h1>${p.headline}<span>.</span></h1>
         <p>${esc(p.intro)}</p>
         <div class="actions">
-          <a class="cta" href="${repo+p.href}">${esc(p.cta)} ${icon('arrow')}</a>
-          ${p.slug==='jigsaw'?'':`<a class="source" href="${repo}">${icon('github')} Source code</a>`}
+          <a class="cta" href="${p.local||repo+p.href}">${esc(p.cta)} ${icon('arrow')}</a>
+          ${!repo?'':`<a class="source" href="${repo}">${icon('github')} Source code</a>`}
         </div>
         <small>${esc(p.note)}</small>
       </div>
@@ -66,20 +75,29 @@ for(const [i,p] of projects.entries()){
 ${p.faqs.map(([q,a],j)=>`        <details${j===0?' open':''}><summary>${esc(q)}${icon('plus')}</summary><p>${a}</p></details>`).join('\n')}
       </div>
     </section>`;
+ const extra=p.key==='reel'?src('archive.html'):p.key==='pad'?src('frames.html'):'';
  const moreWork=`    <div class="after">
       <div class="updates">
-        <a class="history" href="${repo}/commits/main/">Commit history ${icon('arrow')}</a>
+        ${repo?`<a class="history" href="${repo}/commits/main/">Commit history ${icon('arrow')}</a>
         <button class="enhanced activity" data-repo="${p.repo}" aria-controls="activity-note">Check latest change</button>
-        <p id="activity-note" role="status"></p>
+        <p id="activity-note" role="status"></p>`:'<small>Private project · Public overview only</small>'}
       </div>
       <a class="next" href="../${next.slug}/index.html"><div class="art ${next.key}" aria-hidden="true"></div><div><small>Next project</small><br>${esc(next.name)}</div>${icon('right')}</a>
     </div>\n`;
- output('portfolio/'+p.slug+'/index.html',shared(head+section+'\n'+moreWork+src('foot.html'),p.slug,p.key));
+ const page=shared(head+section+'\n'+extra+moreWork+src('foot.html'),p.slug,p.key);
+ const prefix='../'.repeat(p.slug.split('/').length);
+ output('portfolio/'+p.slug+'/index.html',page.replace(/(href|src)="\.\.\//g,(_,attr)=>attr+'="'+prefix));
 }
 output('portfolio/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['',...projects.map(p=>p.slug+'/')].map(t=>`  <url><loc>${origin}/${t}</loc></url>`).join('\n')+'\n</urlset>');
 output('portfolio/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml`);
 const row=projects.map(p=>`<a href="${origin}/${p.slug}/"><img width="${Math.floor(95/projects.length)}%" src="assets/${p.key}.jpg" alt="${esc(p.name)}" title="${esc(p.name)}"></a>`).join('\n');
-if(profile) output('profile/README.md',src('profile.md').replace('{gallery}',row));
+if(profile){
+ const re=/<!-- focus:start -->[\s\S]*?<!-- focus:end -->/;
+ const prior=fs.readFileSync(path.join(profile,'README.md'),'utf8').match(re);
+ const template=src('profile.md').replace('{gallery}',row);
+ output('profile/README.md',prior?template.replace(re,()=>prior[0]):template);
+}
+output('portfolio/jigsaw/index.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=../jigrem/"><link rel="canonical" href="'+origin+'/jigrem/"><title>jigREM · Jigsaw Reminiscence</title></head><body><a href="../jigrem/">Continue to jigREM</a></body></html>');
 
 const assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
@@ -92,10 +110,14 @@ for (const name of pages) {
   for(const [,url] of doc.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if(url.startsWith('https://')) continue;
     if(url.startsWith('#')) {assert(ids.includes(url.slice(1)),name+' has no '+url);continue}
-    const file=path.resolve(path.dirname(full),url.split('?')[0]);
+    const file=path.resolve(path.dirname(full),url.split(/[?#]/)[0]);
     assert(file===root||file.startsWith(root+path.sep),name+' points outside the site');
     assert(fs.existsSync(file),name+' links to a missing file '+url);
-    if(fs.statSync(file).isDirectory()) assert(fs.existsSync(path.join(file,'index.html')),url+' has no index');
+    if(fs.statSync(file).isDirectory()) {
+      const filePath=path.join(file,'index.html');
+      assert(fs.existsSync(filePath),url+' has no index');
+      if(url.includes('#'))assert(fs.readFileSync(filePath,'utf8').includes('id="'+url.split('#')[1]+'"'),url+' is missing its target');
+    }
   }
   if(name==='index.html') {
     assert.equal((doc.match(/<article\b/g)||[]).length,projects.length);
