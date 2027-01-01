@@ -19,5 +19,7 @@ let js=read('app.js').replace(/async function api\(path,body\)[\s\S]*?\n\}/,"asy
 .replace('dirty=false;location.reload()', "dirty=false;location.href='./?empty=1'")+
 "\nif(!location.search)$('demo').click();\n";
 if(/fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(js))throw Error('Unexpected request in demo');
-write('index.html',html);write('app.js',js);
+write('app.js',js);
+const digest=f=>require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(studio,f))).digest('hex').slice(0,12);
+write('index.html',html.replace('./app.js','./app.js?v='+digest('app.js')).replace('./style.css','./style.css?v='+digest('style.css')));
 for(const f of ['LICENSE','NOTICE'])fs.copyFileSync(path.resolve(process.argv[2],f),path.join(studio,f));

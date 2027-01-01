@@ -22,6 +22,7 @@ const version = file => require('node:crypto').createHash('sha256')
 const shared=(s,slug,cover)=>{
  const meta=`<meta property="og:url" content="${origin}/${slug?slug+'/':''}">\n  <meta property="og:image" content="${origin}/assets/cards/${cover}.jpg">\n  <meta name="referrer" content="no-referrer">`;
  return s.replace('<meta property="og:type"',meta+'\n  <meta property="og:type"')
+ .replace('../archive/records.js"', '../archive/records.js?v='+version('archive/records.js')+'"')
  .replace(/(style\.css|site\.js)"/g,(_,file)=>file+'?v='+version(file)+'"')
  .replace(/(href="\.\.?\/[^"]*?\/)index\.html"/g,'$1"')
  .replace("if (localStorage.getItem('ink') === 'dark')", "if ((localStorage.getItem('ink') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark')");
