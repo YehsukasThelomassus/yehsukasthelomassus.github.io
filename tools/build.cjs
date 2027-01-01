@@ -17,10 +17,13 @@ const icon=k=>`<svg class="icon ${k}" aria-hidden="true" focusable="false" viewB
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const fork=p=>p.type==='Forks'?`<span>${icon('fork')} Fork</span>`:p.slug==='rdna2'?'<span class="paused">On hiatus</span>':'';
 const link=p=>git+'/'+p.repo;
+const version = file => require('node:crypto').createHash('sha256')
+  .update(fs.readFileSync(path.join(__dirname,'..',file))).digest('hex').slice(0,12);
 const shared=(s,slug,cover)=>{
  const meta=`<meta property="og:url" content="${origin}/${slug?slug+'/':''}">\n  <meta property="og:image" content="${origin}/assets/cards/${cover}.jpg">\n  <meta name="referrer" content="no-referrer">`;
  return s.replace('<meta property="og:type"',meta+'\n  <meta property="og:type"')
- .replaceAll('href="./"','href="./index.html"').replaceAll('href="../"','href="../index.html"')
+ .replace(/(style\.css|site\.js)"/g,(_,file)=>file+'?v='+version(file)+'"')
+ .replace(/(href="\.\.?\/[^"]*?\/)index\.html"/g,'$1"')
  .replace("if (localStorage.getItem('ink') === 'dark')", "if ((localStorage.getItem('ink') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark')");
 };
 if(new Set(projects.map(p=>p.slug)).size!==projects.length)throw Error('Repeated slug');
@@ -77,3 +80,30 @@ output('portfolio/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset 
 output('portfolio/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml`);
 const row=projects.map(p=>`<a href="${origin}/${p.slug}/"><img width="${Math.floor(95/projects.length)}%" src="assets/${p.key}.jpg" alt="${esc(p.name)}" title="${esc(p.name)}"></a>`).join('\n');
 if(profile) output('profile/README.md',src('profile.md').replace('{gallery}',row));
+
+const assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..');
+const pages=['index.html', ...projects.map(p=>p.slug+'/index.html')];
+for (const name of pages) {
+  const full=path.join(root,name), doc=fs.readFileSync(full,'utf8');
+  const ids=[...doc.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length,name+' has a duplicate ID');
+  assert.equal((doc.match(/<h1\b/g)||[]).length,1,name+' needs one main heading');
+  for(const [,url] of doc.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if(url.startsWith('https://')) continue;
+    if(url.startsWith('#')) {assert(ids.includes(url.slice(1)),name+' has no '+url);continue}
+    const file=path.resolve(path.dirname(full),url.split('?')[0]);
+    assert(file===root||file.startsWith(root+path.sep),name+' points outside the site');
+    assert(fs.existsSync(file),name+' links to a missing file '+url);
+    if(fs.statSync(file).isDirectory()) assert(fs.existsSync(path.join(file,'index.html')),url+' has no index');
+  }
+  if(name==='index.html') {
+    assert.equal((doc.match(/<article\b/g)||[]).length,projects.length);
+    for(const p of projects) assert(doc.includes('data-filter="'+p.type+'"'),p.type+' needs a filter');
+  }
+}
+for(const p of projects) {
+  assert(fs.existsSync(path.join(root,'assets','cards',p.key+'.jpg')),p.name+' needs a preview card');
+  if(profile)assert(fs.existsSync(path.join(profile,'assets',p.key+'.jpg')),p.name+' needs a thumbnail');
+}
+console.log(pages.length+' pages checked. All local links resolve.');
