@@ -40,9 +40,9 @@ nav .github .arrow{width:15px;height:15px}
 #theme .sun,[data-ink=dark] #theme .moon{display:none}
 [data-ink=dark] #theme .sun{display:block}
 [data-ink=dark] .brand img,[data-ink=dark] #wave img{filter:brightness(1.45) saturate(.8)}
-.intro{display:grid;grid-template-columns:52% 48%;align-items:center;padding:clamp(35px,3.8vw,60px) 0}
-h1,h2{font-weight:620;letter-spacing:-.05em;line-height:1.08;text-wrap:balance}
-h1{font-size:clamp(76px,8.35vw,121px);line-height:1.02;letter-spacing:-.078em;font-weight:610;margin-left:-.055em}
+.intro{display:grid;grid-template-columns:minmax(0,52%) minmax(0,48%);align-items:center;padding:clamp(35px,3.8vw,60px) 0}
+h1,h2{font-weight:620;letter-spacing:-.04em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(76px,8.35vw,121px);line-height:1.02;letter-spacing:-.051em;font-weight:610;margin-left:-.055em}
 h1 span,h2 span{color:var(--blue)}
 .intro p,.pitch>p{font-size:clamp(18px,1.58vw,23px);line-height:1.42;letter-spacing:-.026em;color:var(--sub);margin-top:22px;max-width:23em;text-wrap:balance}
 #wave{display:grid;place-items:center;perspective:630px}
@@ -99,10 +99,11 @@ dialog .art{border-radius:0}
 .bio p,.help p{line-height:1.58;letter-spacing:-.012em;color:var(--sub);margin:14px 0}
 .bio .cta{margin-top:12px}
 .back,.report,.cta,.source{display:inline-flex;font-size:15px;letter-spacing:-.02em;font-weight:560;gap:9px}
-.back{margin:38px 0;color:var(--sub)}
+.back{margin:32px 0;color:var(--sub)}
 .back .icon,.report .icon{width:17px;height:17px}
 .product,.help{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:6%;align-items:center}
-.product h1{font-size:clamp(66px,7.8vw,106px)}
+.product>.art{grid-column:auto}
+.product h1{font-size:clamp(64px,7.65vw,106px);letter-spacing:-.047em}
 .pitch .meta{margin:0 0 17px}
 .pitch>p{font-size:clamp(18px,1.5vw,22px);text-wrap:pretty;max-width:25em}
 .pitch small{display:block;margin-top:15px;font-size:13px;color:var(--sub)}
@@ -204,14 +205,13 @@ strong{color:var(--ink);font-weight:570}
 }
 @media(prefers-reduced-motion:reduce){*,:before,:after{transition:none!important}}
 
-.detail h1{font-size:clamp(40px,5.25vw,74px);letter-spacing:-.069em}
-.keys-page h1{font-size:clamp(32px,4.35vw,62px)}
+.detail h1{font-size:clamp(38px,5.1vw,72px);letter-spacing:-.047em}
+.keys-page h1{font-size:clamp(30px,4.1vw,58px)}
 .chip-page h1,.puzzle-page h1{font-size:clamp(54px,6.35vw,91px)}
 kbd,code{font:500 .9em var(--mono);background:var(--tint);padding:.14em .35em;border-radius:.28em;color:var(--ink);overflow-wrap:anywhere}
 kbd{border:1px solid var(--line);box-shadow:0 1px var(--line);font-size:.84em}
 .after,.history,.next,.updates{display:flex;align-items:center}
 .after{border-top:1px solid var(--line);margin-top:62px;padding-top:32px;gap:46px;justify-content:space-between}
-.after+.page-end{margin-top:36px}
 main:has(.after)+.page-end{margin-top:36px}
 .history{gap:4px;font-size:14px}
 .updates{gap:6px 20px;flex-wrap:wrap;font-size:14px;max-width:48%}
@@ -228,7 +228,7 @@ main:has(.after)+.page-end{margin-top:36px}
 .history .icon{width:16px;height:16px}
 @media(max-width:750px){
   .detail h1,.chip-page h1,.puzzle-page h1{font-size:clamp(38px,11.1vw,65px)}
-  .keys-page h1{font-size:clamp(30px,9vw,54px)}
+  .keys-page h1{font-size:clamp(29px,8.85vw,54px)}
   .after{margin-top:46px;padding-top:22px;gap:22px;align-items:stretch;flex-direction:column}
   .updates{max-width:none;gap:6px 16px}
   .next .art{width:80px}
