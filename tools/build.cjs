@@ -29,6 +29,14 @@ const shared=(s,slug,cover)=>{
 };
 if(new Set(projects.map(p=>p.slug)).size!==projects.length)throw Error('Repeated slug');
 for(const p of projects) if(!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(p.slug)||(p.repo!==null&&!/^[\w.-]+$/.test(p.repo))||!/^[a-z]+$/.test(p.key))throw Error('Invalid project in catalog');
+const catalogue=JSON.parse(src('../archive/catalogue.json'));
+const holdings=catalogue.records.filter(r=>r.state==='reviewed');
+if(new Set(holdings.map(r=>r.id)).size!==holdings.length)throw Error('Repeated record');
+const entries=holdings.map(r=>{
+ const link=new URL(r.source);
+ if(link.protocol!=='https:'||link.username||link.password||link.href!==r.source||link.search)throw Error('Review public source');
+ return '<li><a rel="noreferrer" href="'+esc(r.source)+'">'+esc(r.performer)+'</a><br>'+esc(r.title)+' · '+esc(r.year)+'<br><small>'+esc(r.institution)+' · '+esc(r.id)+'</small></li>';
+}).join('');
 const cards=projects.map(p=>`      <article class="card" data-slug="${p.slug}" data-active="${!!p.repo&&!p.paused&&!p.slug.includes('/')&&p.slug!=='archive'}" data-group="${p.type}">
         <a class="open" href="./${p.slug}/index.html">
           <div class="art ${p.key}" aria-hidden="true"></div>
@@ -76,7 +84,7 @@ for(const [i,p] of projects.entries()){
 ${p.faqs.map(([q,a],j)=>`        <details${j===0?' open':''}><summary>${esc(q)}${icon('plus')}</summary><p>${a}</p></details>`).join('\n')}
       </div>
     </section>`;
- const extra=p.key==='reel'?src('archive.html'):p.key==='pad'?src('frames.html'):p.key==='nullsearch'?src('studio.html'):'';
+ const extra=p.key==='reel'?src('archive.html').replace('{records}',()=>entries):p.key==='pad'?src('frames.html'):p.key==='nullsearch'?src('studio.html'):'';
  const moreWork=`    <div class="after">
       <div class="updates">
         ${repo?`<a class="history" href="${repo}/commits/${p.branch||'main'}/">Commit history ${icon('arrow')}</a>

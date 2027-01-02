@@ -60,10 +60,10 @@
     "branch": "ember",
     "type": "Forks",
     "label": "Emulation · Windows",
-    "blurb": "Radeon tuning, performance reports and integrated mouse controls in development.",
+    "blurb": "A Radeon-focused emulator with mouse aiming, adaptive settings and performance reports.",
     "title": "Ember — Windows emulation and controls",
     "headline": "Ember",
-    "intro": "A Windows build for Radeon PCs, with a choice of control projects for people playing on Fritchii or Lichii.",
+    "intro": "Play with a mouse and keyboard on Windows. Compare sessions, look into slow frames and try settings suggested from your own play.",
     "local": "https://yehsukasthelomassus.github.io/Ember-Emu/",
     "cta": "Visit Ember",
     "href": "",
@@ -74,8 +74,8 @@
     "more": "Explore Mouse Camera",
     "faqs": [
       [
-        "Which Ember build has integrated controls?",
-        "The <a href=\"https://github.com/YehsukasThelomassus/Ember-Emu/tree/ember-next\">ember-next branch</a> includes opt-in keyboard and mouse controls for Ocarina of Time 2.0.0. Choose Tools → Mouse and Keyboard. It offers raw input, 14 speeds, motion aiming and a reversible layout. Its adaptive tuning and session reports are also in development. Check releases separately for availability."
+        "How do I enable the built-in controls?",
+        "In Ember’s current source for Ocarina of Time 2.0.0, choose Tools → Mouse and Keyboard. Try raw input, 14 speeds, motion aiming and a reversible layout. Controllers still work. Check the <a href=\"https://github.com/YehsukasThelomassus/Ember-Emu/releases\">release list</a> for packaged builds."
       ],
       [
         "I want finer mouse aim",
@@ -94,8 +94,12 @@
         "Share the revision, input mode, general hardware family and a short repeatable test. Keep paths, personal settings, game files, firmware and keys out of reports."
       ],
       [
-        "Where are the performance results?",
-        "See the <a href=\"https://github.com/YehsukasThelomassus/Ember-Emu/blob/ember-next/docs/ember/COMPARISON.md\">comparison notes</a> and <a href=\"https://github.com/YehsukasThelomassus/Ember-Emu/blob/ember/docs/ember/PATCHES.md\">patch ledger</a>. A passing build alone cannot establish that a game runs faster."
+        "What did the comparison show?",
+        "In the <a href=\"https://github.com/YehsukasThelomassus/Ember-Emu/blob/ember/docs/ember/RESULTS.md\">first four paired runs</a>, Ember averaged 102.7 fps against 96.3 for Fritchii 6.5. That was one scene on one PC. The reported interval includes zero improvement. First visits and stutter need more testing. See the <a href=\"https://github.com/YehsukasThelomassus/Ember-Emu/blob/ember/docs/ember/PATCHES.md\">patch ledger</a> for upstream work."
+      ],
+      [
+        "Where is Linux support?",
+        "The <a href=\"https://github.com/YehsukasThelomassus/Ember-Emu/tree/dev-linux\">Linux branch</a> is experimental. The Windows build remains the main target. Help by reporting reproducible input, driver or frame pacing differences."
       ]
     ]
   },

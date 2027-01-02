@@ -328,3 +328,4 @@ body:has(#reuse) .page-end{margin-top:0;border-top:0}
 #holdings li{padding:.8rem 0;list-style:none}#holdings a{text-decoration:underline}
 #holdings video{max-width:100%;margin-top:1rem}
 #catalogue,#studio{scroll-margin:2rem}#catalogue input{max-width:100%}
+#holdings{padding:0}#holdings li+li{border-top:1px solid currentColor}#holdings a{font-weight:620;text-underline-offset:.2em}#holdings small{opacity:.78}#catalogue-search input{display:block;width:100%;margin-top:.55rem;border:1px solid currentColor;color:inherit;background:transparent;padding:.65rem .85rem;font:inherit;border-radius:12px}#catalogue-search[hidden]{display:none}

@@ -1,11 +1,11 @@
 {
-  "asOf": "2027-01-01",
-  "stars": 11,
+  "asOf": "2027-01-02",
+  "stars": 13,
   "forks": 5,
   "releases": 7,
   "focus": [
+    "ember",
     "null-search",
-    "jazztube",
-    "icloud-governor"
+    "jazztube"
   ]
 }

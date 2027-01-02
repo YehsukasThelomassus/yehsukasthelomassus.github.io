@@ -19,10 +19,13 @@
     const render=()=>{
       target.replaceChildren();
       for(const row of entries){
-        const name=[row.performer,row.title,row.year,row.id].join(' · ');
+        const name=[row.performer,row.title,row.year,row.id,row.institution||''].join(' · ');
         if(!name.toLowerCase().includes(search.value.trim().toLowerCase()))continue;
         const li=document.createElement('li'),a=document.createElement('a');
-        a.href=row.source;a.textContent=name;a.rel='noreferrer';li.append(a);
+        a.href=row.source;a.textContent=row.performer;a.rel='noreferrer';
+        const detail=document.createElement('small');
+        detail.textContent=[row.institution||new URL(row.source).hostname,row.id].join(' · ');
+        li.append(a,document.createElement('br'),row.title+' · '+row.year,document.createElement('br'),detail);
         const permitted=()=>https(row.playback)&&https(row.rights)&&row.streamApproved===true&&
           Number.isFinite(Date.parse(row.expires))&&Date.parse(row.expires)>Date.now();
         if(permitted()){
@@ -38,7 +41,7 @@
         }
         target.append(li);
       }
-      status.textContent=target.children.length+' of '+entries.length+' reviewed records. Loading a video connects to the listed host.';
+      status.textContent=target.children.length+' of '+entries.length+' reviewed records. '+(entries.some(r=>r.streamApproved===true)?'Loading a video connects to its host.':'These links point to institutional records. No media is hosted here.');
     };
     search.addEventListener('input',render);render();
   }catch{status.textContent='The catalogue is unavailable. You can still browse public leads on GitHub.'}

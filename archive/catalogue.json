@@ -1,1 +1,41 @@
-{"version":1,"records":[]}
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "JT-001",
+      "state": "reviewed",
+      "performer": "Dave Brubeck Quartet",
+      "title": "Jazz Casual · Episode 8",
+      "year": "1963",
+      "source": "https://americanarchive.org/catalog/cpb-aacip_398-45cc2pfq",
+      "institution": "American Archive of Public Broadcasting"
+    },
+    {
+      "id": "JT-002",
+      "state": "reviewed",
+      "performer": "Louis Armstrong",
+      "title": "Jazz Casual · Episode 23",
+      "year": "1964",
+      "source": "https://americanarchive.org/catalog/cpb-aacip_75-72p5hz2s",
+      "institution": "American Archive of Public Broadcasting"
+    },
+    {
+      "id": "JT-003",
+      "state": "reviewed",
+      "performer": "Thad Jones and Mel Lewis",
+      "title": "NET Jazz · Episode 4",
+      "year": "1968",
+      "source": "https://americanarchive.org/catalog/cpb-aacip-75-27zkhc0w",
+      "institution": "American Archive of Public Broadcasting"
+    },
+    {
+      "id": "JT-004",
+      "state": "reviewed",
+      "performer": "Miles Davis and Quincy Jones",
+      "title": "Live at Montreux",
+      "year": "1991",
+      "source": "https://www.montreuxjazzfestival.com/en/artist/miles-quincy-live-at-montreux-1991/",
+      "institution": "Montreux Jazz Festival"
+    }
+  ]
+}
